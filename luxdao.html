@@ -212,22 +212,6 @@
       border-color: var(--border-strong);
       color: var(--text);
     }
-    .btn-ghost {
-      display: none;
-      align-items: center;
-      gap: 6px;
-      min-height: 38px;
-      padding: 0 12px;
-      border-radius: 10px;
-      border: 1px solid var(--accent-border);
-      background: var(--accent-soft);
-      color: var(--accent-text);
-      font-size: 13px;
-      font-weight: 700;
-      white-space: nowrap;
-      transition: opacity 0.15s ease;
-    }
-    .btn-ghost:hover { opacity: 0.88; }
 
     /* Hero */
     .hero {
@@ -1070,7 +1054,6 @@
     }
 
     @media (min-width: 640px) {
-      .btn-ghost { display: inline-flex; }
       .hero { padding: 68px 0 72px; }
       .hero-cta { flex-direction: row; max-width: none; }
       .hero-stats { grid-template-columns: repeat(4, 1fr); }
@@ -1126,7 +1109,6 @@
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
           </svg>
         </button>
-        <a href="./index.html" class="btn-ghost" data-i18n="navDocs">Docs</a>
       </div>
     </div>
   </header>
@@ -1571,8 +1553,7 @@
   <footer class="site-footer">
     <div class="container">
       <strong data-i18n="ftTitle">LUXDAO System Overview · Mobile-Optimized Document</strong>
-      <span data-i18n="ftDesc">This document reorganizes the project infographic for easy reading and does not constitute investment advice or a guarantee of returns.</span><br />
-      <a href="./index.html" data-i18n="ftLink">View all public docs</a>
+      <span data-i18n="ftDesc">This document reorganizes the project infographic for easy reading and does not constitute investment advice or a guarantee of returns.</span>
     </div>
   </footer>
 
@@ -1616,7 +1597,6 @@
         navFloor: 'Floor Logic',
         navMarketing: 'Copy Kit',
         navGlossary: 'Glossary',
-        navDocs: 'Docs',
         heroBadge: 'Fair · Transparent · 100% On-Chain Mining',
         heroTitle: 'Understand <span class="hl">LUXDAO</span><br />in One Minute',
         heroLead: 'Built on the <strong>LUX (1B supply)</strong> ecosystem, a total of <strong>100M LXD</strong> is issued solely through on-chain mining—with zero presale and zero team allocation.',
@@ -1720,7 +1700,6 @@
         g6D: 'The maximum payout multiple (2x–3x) per deposit. Capping individual payouts prevents dominance and supports long-term sustainability.',
         ftTitle: 'LUXDAO System Overview · Mobile-Optimized Document',
         ftDesc: 'This document reorganizes the project infographic for easy reading and does not constitute investment advice or a guarantee of returns.',
-        ftLink: 'View all public docs',
         mSummary: 'Overview',
         mAllocation: 'Split',
         mCalculator: 'Calc',
@@ -1736,7 +1715,6 @@
         navFloor: '가격 원리',
         navMarketing: '홍보 문구',
         navGlossary: '용어 사전',
-        navDocs: '문서 목록',
         heroBadge: '공정 · 투명 · 100% 온체인 채굴',
         heroTitle: '누구나 1분 만에 이해하는<br /><span class="hl">LUXDAO</span> 구조',
         heroLead: '기존 <strong>LUX(10억 개)</strong> 생태계를 기반으로 총 <strong>1억 개(100M)의 LXD</strong>를 사전 판매·팀 물량 없이 오직 채굴로만 발행하는 탈중앙화 커뮤니티 모델입니다.',
@@ -1840,7 +1818,6 @@
         g6D: '한 번 입금했을 때 받을 수 있는 최대 수익 배수(2배~3배)입니다. 상한이 있어야 특정인이 독식하지 않고 생태계가 오래 유지됩니다.',
         ftTitle: 'LUXDAO System Overview · 모바일 최적화 문서',
         ftDesc: '본 문서는 인포그래픽을 쉽게 이해할 수 있도록 재구성한 자료이며, 투자 권유나 수익 보장을 의미하지 않습니다.',
-        ftLink: '전체 공개 문서 목록 보기',
         mSummary: '개요',
         mAllocation: '배분',
         mCalculator: '계산기',
