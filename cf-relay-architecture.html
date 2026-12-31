@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cloudflare 및 중계 서버 기반 웹서비스 아키텍처</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #111827;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --ok: #34d399;
+      --warn: #fbbf24;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --card: #ffffff;
+        --border: #cbd5e1;
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #0284c7;
+        --accent-soft: rgba(2, 132, 199, 0.08);
+        --ok: #059669;
+        --warn: #d97706;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      font-size: 14px;
+    }
+    .topbar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .topbar a:hover { text-decoration: underline; }
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 28px;
+      line-height: 1.3;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    h3 {
+      margin: 20px 0 10px;
+      font-size: 16px;
+      color: var(--accent);
+    }
+    p { margin: 0 0 12px; }
+    .lead {
+      color: var(--muted);
+      font-size: 15px;
+      margin: 0;
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
+    }
+    .callout {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 14px;
+      color: var(--text);
+      margin-top: 12px;
+    }
+    .diagram-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      overflow-x: auto;
+      margin: 12px 0;
+    }
+    pre.ascii {
+      margin: 0;
+      font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text);
+      white-space: pre;
+    }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin: 8px 0;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    ul, ol {
+      margin: 8px 0 0;
+      padding-left: 22px;
+    }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 0.92em;
+      background: var(--surface);
+      padding: 1px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+    }
+    .checklist {
+      list-style: none;
+      padding-left: 0;
+    }
+    .checklist li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .checklist li:last-child { border-bottom: none; }
+    .box {
+      width: 16px;
+      height: 16px;
+      border: 2px solid var(--accent);
+      border-radius: 4px;
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+    .flow-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 32px;
+    }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a href="./index.html">← 문서 목록으로</a>
+      <span style="color: var(--muted);">nimto / docs</span>
+    </div>
+
+    <header>
+      <div class="meta">
+        <span class="badge">기술 검토 문서</span>
+        <span class="badge">2026-12-31</span>
+        <span class="badge">가정 기반 개념 설계</span>
+      </div>
+      <h1>Cloudflare 및 중계 서버 기반 웹서비스 아키텍처</h1>
+      <p class="lead">
+        과거 사례에서 설명된 "별도 서버 → Cloudflare → 웹사이트" 구성을 일반적인 리버스 프록시 관점에서 정리하고,
+        전체 구성도와 규모별 하드웨어·인프라 권장 사양을 보강한 문서입니다.
+      </p>
+    </header>
+
+    <section>
+      <h2>1. 목적과 범위</h2>
+      <ul>
+        <li>실제 구성 정보가 없으므로 특정 차단 해제 기술이 사용되었다고 단정하지 않습니다.</li>
+        <li>이 문서는 합법적인 서비스 운영, 보안, 관측 가능성 확보 및 장애 진단을 위한 개념 아키텍처이며, 규제 차단 회피 실행 지침은 포함하지 않습니다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>2. 논리적 요청 흐름 및 전체 구성도</h2>
+
+      <h3>2-1. 계층형 요청 흐름도</h3>
+      <div class="diagram-box">
+        <svg class="flow-svg" viewBox="0 0 920 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="방문자, DNS, Cloudflare 엣지, 중계 프록시, 원본 서버, DB 요청 흐름도">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+            </marker>
+          </defs>
+          <!-- Nodes -->
+          <rect x="10" y="34" width="128" height="82" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="74" y="68" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">방문자 / 브라우저</text>
+          <text x="74" y="88" text-anchor="middle" fill="#94a3b8" font-size="11">HTTPS (443)</text>
+
+          <line x1="138" y1="75" x2="168" y2="75" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <rect x="172" y="34" width="126" height="82" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+          <text x="235" y="68" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">DNS 조회</text>
+          <text x="235" y="88" text-anchor="middle" fill="#94a3b8" font-size="11">권한 네임서버</text>
+
+          <line x1="298" y1="75" x2="328" y2="75" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <rect x="332" y="34" width="150" height="82" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+          <text x="407" y="64" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">Cloudflare 엣지</text>
+          <text x="407" y="82" text-anchor="middle" fill="#94a3b8" font-size="11">TLS · WAF · 캐시</text>
+          <text x="407" y="98" text-anchor="middle" fill="#94a3b8" font-size="10">DDoS 방어 · CF-Ray</text>
+
+          <line x1="482" y1="75" x2="512" y2="75" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <rect x="516" y="34" width="150" height="82" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <text x="591" y="64" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">중계 프록시 (선택)</text>
+          <text x="591" y="82" text-anchor="middle" fill="#94a3b8" font-size="11">Nginx / Caddy / HAProxy</text>
+          <text x="591" y="98" text-anchor="middle" fill="#94a3b8" font-size="10">라우팅 · 접근 제어 · 로그</text>
+
+          <line x1="666" y1="75" x2="696" y2="75" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <rect x="700" y="34" width="144" height="82" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="1.5"/>
+          <text x="772" y="64" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">원본 웹/앱 서버</text>
+          <text x="772" y="82" text-anchor="middle" fill="#94a3b8" font-size="11">사설망 / WireGuard</text>
+          <text x="772" y="98" text-anchor="middle" fill="#94a3b8" font-size="10">외부 직접 노출 차단</text>
+
+          <!-- DB & Monitoring -->
+          <rect x="700" y="142" width="144" height="50" rx="8" fill="#0f172a" stroke="#34d399" stroke-width="1.2"/>
+          <text x="772" y="165" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="600">DB · Redis · 백업</text>
+          <text x="772" y="181" text-anchor="middle" fill="#94a3b8" font-size="10">자동 스냅샷 · R2/S3</text>
+          <line x1="772" y1="116" x2="772" y2="140" stroke="#34d399" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+          <rect x="332" y="142" width="334" height="50" rx="8" fill="#0f172a" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <text x="499" y="165" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="600">통합 모니터링 · 로그 수집</text>
+          <text x="499" y="181" text-anchor="middle" fill="#94a3b8" font-size="10">요청 ID(CF-Ray / X-Request-Id) · 오류 시각 대조</text>
+
+          <line x1="407" y1="116" x2="407" y2="140" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3 3"/>
+          <line x1="591" y1="116" x2="591" y2="140" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3 3"/>
+        </svg>
+      </div>
+
+      <h3>2-2. 네트워크 / 보안 경계 구성도 (텍스트)</h3>
+      <div class="diagram-box">
+        <pre class="ascii">[인터넷 / 방문자]
+       │
+       ▼  (HTTPS / 443, 도메인 DNS 조회)
+┌───────────────────────────────────────────────────────────┐
+│  1계층: 도메인 · DNS &amp; Cloudflare 엣지                     │
+│  - 권한 네임서버 (NS / A / AAAA / CNAME)                  │
+│  - TLS 종단, WAF 규칙, 캐싱, 봇/DDoS 보호, 요청 ID 발급     │
+└──────────────────────────┬────────────────────────────────┘
+                           │  TLS 1.3 (Full Strict / Origin CA)
+                           │  ※ 원본·중계 방화벽에서 CF IP 대역만 허용
+                           ▼
+┌───────────────────────────────────────────────────────────┐
+│  2계층: 중계 프록시 서버 (선택 계층, DMZ)                  │
+│  - Reverse Proxy: Nginx / Caddy / HAProxy                 │
+│  - 역할: 라우팅, Rate Limit, 헤더 정규화, 접근 제어, 로그   │
+│  - 보안: 최소 권한 OS 계정, SSH 키 인증, fail2ban           │
+└──────────────────────────┬────────────────────────────────┘
+                           │  사설망 / WireGuard VPN / mTLS
+                           │  (외부 직접 노출 차단)
+                           ▼
+┌───────────────────────────────────────────────────────────┐
+│  3계층: 원본 웹서버 · 애플리케이션 · 데이터                │
+│  - Web/App 서버 (컨테이너 또는 systemd 서비스)             │
+│  - DB (PostgreSQL / MySQL) + 세션/캐시 (Redis)            │
+│  - 자동 백업 (오프사이트 스냅샷 / Object Storage)          │
+└───────────────────────────────────────────────────────────┘</pre>
+      </div>
+
+      <div class="callout">
+        ※ 사용자가 기억한 설명의 서버 순서는 관리 계층이나 DNS 위임 순서를 가리켰을 수 있습니다. 실제 HTTP 요청 흐름은 별도 확인이 필요합니다.
+      </div>
+    </section>
+
+    <section>
+      <h2>3. 구성 요소와 역할</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>계층</th>
+              <th>주요 역할</th>
+              <th>검증 사항</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>도메인·DNS</strong></td>
+              <td>권한 네임서버 및 DNS 레코드 관리</td>
+              <td>NS, A/AAAA, CNAME 변경 이력</td>
+            </tr>
+            <tr>
+              <td><strong>Cloudflare</strong></td>
+              <td>TLS 종단, 프록시, 캐싱, WAF</td>
+              <td>프록시 상태, 인증서, 오류 로그</td>
+            </tr>
+            <tr>
+              <td><strong>중계 프록시(선택)</strong></td>
+              <td>원본으로 요청 전달, 라우팅, 접근 제어</td>
+              <td>소유권, 로그, 인증·보안 설정</td>
+            </tr>
+            <tr>
+              <td><strong>원본 서버</strong></td>
+              <td>웹사이트 및 데이터 처리</td>
+              <td>서버 상태, 방화벽, 호스트 헤더</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>4. 하드웨어 및 인프라 구성 사양 (권장 가이드)</h2>
+      <p style="color: var(--muted); font-size: 14px;">트래픽 규모와 가용성 요구사항에 따른 기준 사양입니다(가정 기반 권장안).</p>
+
+      <h3>4-1. 규모별 하드웨어 사양표</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>소규모 (일 방문 ~1만)</th>
+              <th>중규모 (일 방문 1만~10만)</th>
+              <th>대규모 / 이중화 (일 방문 10만+)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>중계 프록시 서버</strong></td>
+              <td>1대 · 2 vCPU / 2~4 GB RAM / 40 GB SSD / 1 Gbps</td>
+              <td>2대 (Active-Standby / L4) · 2~4 vCPU / 4~8 GB RAM / 50~80 GB NVMe</td>
+              <td>2~4대 (오토스케일 / LB) · 4 vCPU+ / 8 GB RAM+ / 80 GB NVMe</td>
+            </tr>
+            <tr>
+              <td><strong>원본 웹/앱 서버</strong></td>
+              <td>1대 · 2~4 vCPU / 4~8 GB RAM / 80~100 GB NVMe</td>
+              <td>2대 · 4 vCPU / 8~16 GB RAM / 100~200 GB NVMe</td>
+              <td>3대+ · 8 vCPU+ / 16~32 GB RAM+ / 200 GB NVMe</td>
+            </tr>
+            <tr>
+              <td><strong>DB 서버 (분리 권장)</strong></td>
+              <td>원본 겸용 또는 1대 · 2 vCPU / 4 GB RAM / 80 GB NVMe</td>
+              <td>전용 1대 (또는 Primary+Replica) · 4 vCPU / 8~16 GB RAM / 200 GB+ NVMe</td>
+              <td>Primary + Standby(Replica) · 8 vCPU+ / 32 GB RAM+ / 500 GB+ NVMe</td>
+            </tr>
+            <tr>
+              <td><strong>백업 / 스토리지</strong></td>
+              <td>일 1회 자동 스냅샷 + 외부 S3/R2 7일 보관</td>
+              <td>일 1회 DB 덤프 + WAL/binlog 아카이브 14~30일</td>
+              <td>PITR(시점 복구) + 다중 리전 백업 30일+</td>
+            </tr>
+            <tr>
+              <td><strong>네트워크 / 트래픽</strong></td>
+              <td>공인 IPv4 1개, 월 1~2 TB</td>
+              <td>중계↔원본 사설망/VPN, 월 5~10 TB</td>
+              <td>전용 사설 VPC/VPN, 월 20 TB+, 헬스체크/페일오버</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>4-2. 권장 소프트웨어 및 OS 스택</h3>
+      <ul>
+        <li><strong>OS</strong>: Ubuntu Server 24.04 LTS 또는 Debian 12 LTS (보안 패치 자동화 <code>unattended-upgrades</code>)</li>
+        <li><strong>중계 프록시</strong>: Nginx, Caddy, 또는 HAProxy (HTTP/2·HTTP/3 지원, <code>X-Forwarded-For</code> / <code>CF-Connecting-IP</code> 신뢰 대역 제한)</li>
+        <li><strong>내부 연결</strong>: WireGuard VPN 또는 클라우드 VPC 사설 IP (원본 서버 80/443 외부 오픈 차단)</li>
+        <li><strong>TLS 인증서</strong>: Cloudflare Origin Certificate (<code>Full (Strict)</code>) 또는 Let's Encrypt 자동 갱신</li>
+        <li><strong>방화벽 / 접근 제어</strong>: UFW / nftables + Cloudflare IP 대역 화이트리스트 + fail2ban + SSH 키 전용 인증(비밀번호 로그인 차단)</li>
+        <li><strong>관측성</strong>: <code>CF-Ray</code> / <code>X-Request-Id</code> 전 구간 전달, Grafana + Prometheus 또는 Uptime Kuma, <code>logrotate</code> 및 중앙 수집</li>
+      </ul>
+
+      <h3>4-3. 중계 프록시 단독 분리 시 하드웨어 체크포인트</h3>
+      <ol>
+        <li>중계 프록시는 CPU·메모리보다 <strong>네트워크 대역폭과 동시 연결 처리(파일 디스크립터, <code>somaxconn</code>, <code>worker_connections</code>)</strong>가 병목이 되기 쉽습니다.</li>
+        <li>디스크 용량은 크지 않아도 되지만, <strong>접근/오류 로그 급증에 대비해 <code>logrotate</code>와 디스크 사용률 경보(80% 이상)</strong>를 반드시 설정합니다.</li>
+        <li>중계 서버를 1대만 두면 <strong>단일 장애점(SPOF)</strong>이 되므로, 가용성이 중요하면 최소 2대 구성 또는 Cloudflare 헬스체크 기반 우회 경로(롤백 DNS/Origin Pool)를 마련합니다.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>5. 차단 유형별 해석</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>유형</th>
+              <th>해석</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>DNS 문제</strong></td>
+              <td>네임서버 변경으로 이름 해석 장애가 해결될 수 있습니다. 이는 규제기관의 차단 목록 해제와 다릅니다.</td>
+            </tr>
+            <tr>
+              <td><strong>IP 기반 접근 제한</strong></td>
+              <td>프록시 도입으로 외부에서 보이는 접속 지점이 달라질 수 있으나 원인과 정책을 확인해야 합니다.</td>
+            </tr>
+            <tr>
+              <td><strong>SNI·도메인 기반 차단</strong></td>
+              <td>같은 호스트명을 계속 사용하는 경우 Cloudflare나 DNS 변경만으로 해결된다고 볼 수 없습니다.</td>
+            </tr>
+            <tr>
+              <td><strong>구글 검색 노출 제한</strong></td>
+              <td>검색 색인·수동 조치 문제는 네트워크 접속 차단과 별개이며 Search Console 진단이 필요합니다.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>6. 운영·보안 고려 사항</h2>
+      <ul>
+        <li>중계 서버 운영자의 신뢰성과 계약, 데이터 접근 범위를 확인합니다.</li>
+        <li>원본 서버 직접 접근 통제, TLS 인증서 및 비밀키 관리, 최소 권한을 적용합니다.</li>
+        <li>Cloudflare·중계·원본 서버에서 요청 ID(<code>CF-Ray</code> 등)와 오류 시간을 대조해 관측 가능성을 확보합니다.</li>
+        <li>도메인 및 DNS 변경 이력을 기록하고 롤백 계획을 마련합니다.</li>
+        <li>차단 사유가 법령 또는 서비스 정책인 경우 공식 이의제기·재검토 절차를 우선 검토합니다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>7. 과거 사례 검증 체크리스트</h2>
+      <ul class="checklist">
+        <li><span class="box"></span><span>작업 전후 도메인과 URL이 동일했는가?</span></li>
+        <li><span class="box"></span><span>정확한 오류 화면은 warning 페이지, 연결 재설정, DNS 오류 중 무엇이었는가?</span></li>
+        <li><span class="box"></span><span>한국 내 어느 통신사에서 재현되었는가?</span></li>
+        <li><span class="box"></span><span>네임서버 및 DNS 레코드 변경 전후 기록이 있는가?</span></li>
+        <li><span class="box"></span><span>중계 서버가 Cloudflare 앞단인지 뒷단인지 확인 가능한가?</span></li>
+        <li><span class="box"></span><span>공식 차단 해제 통보가 있었는가?</span></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>8. 결론</h2>
+      <p style="margin: 0;">
+        Cloudflare와 별도 프록시 서버를 함께 쓰는 아키텍처는 실현 가능합니다.
+        그러나 “기존 도메인으로 정상 접속되었다”는 결과만으로 HTTPS/SNI 차단을 해제했다고 입증할 수 없습니다.
+        원인 분류와 변경 이력 확인이 선행되어야 합니다.
+      </p>
+    </section>
+
+    <section>
+      <h2>참고 자료</h2>
+      <ul>
+        <li>방송미디어통신심의위원회 심의·시정요구 관련 개요: <a href="https://dima.tools/gov_links/illegal-info-report/" target="_blank" rel="noopener noreferrer">https://dima.tools/gov_links/illegal-info-report/</a></li>
+        <li>SNI 및 HTTPS 연결 원리 개요: <a href="https://www.vpnxd.com/ko/sni-chadan/" target="_blank" rel="noopener noreferrer">https://www.vpnxd.com/ko/sni-chadan/</a></li>
+      </ul>
+    </section>
+
+    <footer>
+      Public docs hosted on GitHub Pages · <a href="./index.html">nimto.github.io/docs</a>
+    </footer>
+  </div>
+</body>
+</html>
