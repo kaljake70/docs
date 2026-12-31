@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="light">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>LUXDAO 구조 및 마케팅 설명서</title>
+  <title>LUXDAO Architecture &amp; Marketing Overview</title>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" />
   <style>
     :root {
@@ -74,7 +74,7 @@
 
     body {
       margin: 0;
-      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.65;
@@ -82,10 +82,7 @@
       overflow-x: hidden;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    a { color: inherit; text-decoration: none; }
 
     .container {
       width: 100%;
@@ -113,13 +110,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
       min-height: 44px;
+      flex-shrink: 0;
     }
     .brand-mark {
       width: 34px;
@@ -153,8 +151,8 @@
     .desktop-nav {
       display: none;
       align-items: center;
-      gap: 22px;
-      font-size: 14px;
+      gap: 20px;
+      font-size: 13.5px;
       font-weight: 600;
       color: var(--text-secondary);
     }
@@ -167,7 +165,35 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+    }
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      height: 38px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 0 9px;
+      height: 30px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      letter-spacing: 0.02em;
+    }
+    .lang-btn.active {
+      background: var(--bg-elevated);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
     }
     .icon-btn {
       width: 38px;
@@ -187,7 +213,7 @@
       color: var(--text);
     }
     .btn-ghost {
-      display: inline-flex;
+      display: none;
       align-items: center;
       gap: 6px;
       min-height: 38px;
@@ -209,7 +235,7 @@
         radial-gradient(ellipse 75% 60% at 50% 0%, rgba(212, 160, 23, 0.2), transparent 65%),
         linear-gradient(180deg, var(--bg-hero) 0%, #151e34 100%);
       color: #f8fafc;
-      padding: 52px 0 58px;
+      padding: 50px 0 56px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
     .hero-inner {
@@ -239,12 +265,10 @@
       letter-spacing: -0.03em;
       color: #ffffff;
     }
-    .hero h1 .hl {
-      color: #f3c95b;
-    }
+    .hero h1 .hl { color: #f3c95b; }
     .hero p.lead {
       margin: 0 auto 28px;
-      max-width: 600px;
+      max-width: 620px;
       font-size: clamp(15px, 2.3vw, 17.5px);
       color: #cbd5e1;
       line-height: 1.7;
@@ -256,7 +280,7 @@
       gap: 10px;
       justify-content: center;
       align-items: stretch;
-      max-width: 420px;
+      max-width: 440px;
       margin: 0 auto 36px;
     }
     .btn-primary {
@@ -323,16 +347,12 @@
     }
 
     /* Main Sections */
-    main {
-      padding: 44px 0 36px;
-    }
+    main { padding: 44px 0 36px; }
     .section {
       margin-bottom: 56px;
       scroll-margin-top: 76px;
     }
-    .section-head {
-      margin-bottom: 22px;
-    }
+    .section-head { margin-bottom: 22px; }
     .section-kicker {
       display: inline-block;
       font-size: 12px;
@@ -827,7 +847,7 @@
     }
     .formula-desc {
       margin: 0 auto;
-      max-width: 600px;
+      max-width: 620px;
       font-size: 14.5px;
       color: var(--text-secondary);
     }
@@ -963,9 +983,7 @@
       transition: grid-template-rows 0.24s ease;
     }
     .acc-item.open .acc-panel { grid-template-rows: 1fr; }
-    .acc-body {
-      overflow: hidden;
-    }
+    .acc-body { overflow: hidden; }
     .acc-body p {
       margin: 0;
       padding: 0 18px 16px;
@@ -988,10 +1006,7 @@
       margin-bottom: 6px;
       font-size: 13px;
     }
-    .site-footer a {
-      color: var(--accent);
-      font-weight: 600;
-    }
+    .site-footer a { color: var(--accent); font-weight: 600; }
 
     /* Mobile Bottom Navigation */
     .bottom-nav {
@@ -1054,13 +1069,10 @@
       transform: translate(-50%, 0);
     }
 
-    /* Responsive Breakpoints */
     @media (min-width: 640px) {
+      .btn-ghost { display: inline-flex; }
       .hero { padding: 68px 0 72px; }
-      .hero-cta {
-        flex-direction: row;
-        max-width: none;
-      }
+      .hero-cta { flex-direction: row; max-width: none; }
       .hero-stats { grid-template-columns: repeat(4, 1fr); }
       .overview-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
       .step-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
@@ -1087,30 +1099,34 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="LUXDAO 상단으로 이동">
+      <a href="#top" class="brand" aria-label="LUXDAO Top">
         <div class="brand-mark">L</div>
         <div class="brand-text">
           <strong>LUX<span>DAO</span></strong>
-          <small>구조 및 마케팅 설명서</small>
+          <small data-i18n="brandSub">System &amp; Marketing Guide</small>
         </div>
       </a>
 
-      <nav class="desktop-nav" aria-label="주요 섹션">
-        <a href="#summary">개요</a>
-        <a href="#allocation">자금 배분</a>
-        <a href="#calculator">수익 계산기</a>
-        <a href="#floor-price">가격 원리</a>
-        <a href="#marketing">홍보 문구</a>
-        <a href="#glossary">용어 사전</a>
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#summary" data-i18n="navSummary">Overview</a>
+        <a href="#allocation" data-i18n="navAllocation">Allocation</a>
+        <a href="#calculator" data-i18n="navCalculator">Calculator</a>
+        <a href="#floor-price" data-i18n="navFloor">Floor Logic</a>
+        <a href="#marketing" data-i18n="navMarketing">Copy Kit</a>
+        <a href="#glossary" data-i18n="navGlossary">Glossary</a>
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="icon-btn" id="themeToggle" aria-label="다크 모드 전환" title="테마 전환">
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">KR</button>
+        </div>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="themeIcon">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
           </svg>
         </button>
-        <a href="./index.html" class="btn-ghost">문서 목록</a>
+        <a href="./index.html" class="btn-ghost" data-i18n="navDocs">Docs</a>
       </div>
     </div>
   </header>
@@ -1122,39 +1138,39 @@
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
           </svg>
-          공정 · 투명 · 100% 온체인 채굴
+          <span data-i18n="heroBadge">Fair · Transparent · 100% On-Chain Mining</span>
         </div>
-        <h1>누구나 1분 만에 이해하는<br /><span class="hl">LUXDAO</span> 구조</h1>
-        <p class="lead">
-          기존 <strong>LUX(10억 개)</strong> 생태계를 기반으로 총 <strong>1억 개(100M)의 LXD</strong>를
-          사전 판매·팀 물량 없이 오직 채굴로만 발행하는 탈중앙화 커뮤니티 모델입니다.
+        <h1 data-i18n-html="heroTitle">Understand <span class="hl">LUXDAO</span><br />in One Minute</h1>
+        <p class="lead" data-i18n-html="heroLead">
+          Built on the <strong>LUX (1B supply)</strong> ecosystem, a total of <strong>100M LXD</strong>
+          is issued solely through on-chain mining—with zero presale and zero team allocation.
         </p>
         <div class="hero-cta">
           <a href="#calculator" class="btn-primary">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
               <rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10"/><line x1="12" y1="10" x2="12" y2="10"/><line x1="16" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="8" y2="14"/><line x1="12" y1="14" x2="12" y2="14"/><line x1="16" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/>
             </svg>
-            내 수익 한도 계산하기
+            <span data-i18n="heroCtaPrimary">Calculate My Exit Cap</span>
           </a>
-          <a href="#summary" class="btn-secondary">핵심 요약 먼저 보기</a>
+          <a href="#summary" class="btn-secondary" data-i18n="heroCtaSecondary">Read Core Summary</a>
         </div>
 
         <div class="hero-stats">
           <div class="hero-stat">
             <div class="val">100M</div>
-            <div class="lbl">LXD 총 발행량</div>
+            <div class="lbl" data-i18n="statSupply">Total LXD Supply</div>
           </div>
           <div class="hero-stat">
-            <div class="val">0개</div>
-            <div class="lbl">사전판매·팀 물량</div>
+            <div class="val" data-i18n="statZeroVal">0</div>
+            <div class="lbl" data-i18n="statZeroLbl">Presale &amp; Team</div>
           </div>
           <div class="hero-stat">
             <div class="val">70%</div>
-            <div class="lbl">유동성 기반 풀 투입</div>
+            <div class="lbl" data-i18n="statPool">To Backing Pool</div>
           </div>
           <div class="hero-stat">
-            <div class="val">최대 3x</div>
-            <div class="lbl">구간별 Exit Cap</div>
+            <div class="val" data-i18n="statCapVal">Up to 3x</div>
+            <div class="lbl" data-i18n="statCapLbl">Tiered Exit Cap</div>
           </div>
         </div>
       </div>
@@ -1166,8 +1182,8 @@
     <section class="section" id="summary">
       <div class="section-head">
         <span class="section-kicker">Step 01 · Overview</span>
-        <h2>한눈에 보는 LUXDAO 핵심</h2>
-        <p>어려운 용어 대신 직관적인 기준으로 4가지 핵심 구조를 정리했습니다.</p>
+        <h2 data-i18n="ovHeading">LUXDAO at a Glance</h2>
+        <p data-i18n="ovSub">Four core pillars explained in plain language instead of dense jargon.</p>
       </div>
 
       <div class="overview-grid">
@@ -1177,11 +1193,11 @@
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10.5h5M9.5 13.5h5"/></svg>
             </div>
             <div class="ov-title">
-              <h3>LXD 총 1억 개 (100M)</h3>
-              <span>10억 개 LUX 생태계와 연동</span>
+              <h3 data-i18n="ov1Title">100M Total LXD Supply</h3>
+              <span data-i18n="ov1Sub">Linked with the 1B LUX ecosystem</span>
             </div>
           </div>
-          <p>발행량이 <strong>1억 개</strong>로 고정되어 임의로 추가 발행할 수 없습니다. 기존 LUX 생태계와 맞물려 가치를 키웁니다.</p>
+          <p data-i18n-html="ov1Body">Supply is hard-capped at <strong>100 million LXD</strong> with no arbitrary minting. It grows alongside the existing LUX ecosystem.</p>
         </article>
 
         <article class="card ov-card">
@@ -1190,11 +1206,11 @@
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 8h14M6 8l-3 7a3 3 0 0 0 6 0L6 8zm12 0-3 7a3 3 0 0 0 6 0l-3-7z"/></svg>
             </div>
             <div class="ov-title">
-              <h3>사전판매·팀 물량 0개</h3>
-              <span>누구나 똑같은 출발선</span>
+              <h3 data-i18n="ov2Title">Zero Presale &amp; Team Allocation</h3>
+              <span data-i18n="ov2Sub">Same starting line for everyone</span>
             </div>
           </div>
-          <p>개발팀이나 초기 투자자가 미리 선점한 물량이 전혀 없습니다. 특혜 없이 모든 참여자가 동일한 규칙으로 시작합니다.</p>
+          <p data-i18n="ov2Body">Neither the dev team nor early insiders hold discounted allocations. Every participant starts under the exact same rules.</p>
         </article>
 
         <article class="card ov-card">
@@ -1203,11 +1219,11 @@
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
             </div>
             <div class="ov-title">
-              <h3>100% 온체인 채굴</h3>
-              <span>투명한 자동 보상 시스템</span>
+              <h3 data-i18n="ov3Title">100% On-Chain Mining</h3>
+              <span data-i18n="ov3Sub">Transparent automated rewards</span>
             </div>
           </div>
-          <p>모든 LXD 토큰은 오직 블록체인 위에서 참여한 기여도에 따라 <strong>자동 채굴 보상으로만</strong> 시장에 공급됩니다.</p>
+          <p data-i18n-html="ov3Body">Every LXD token enters circulation exclusively through <strong>automated on-chain mining rewards</strong> proportional to participation.</p>
         </article>
 
         <article class="card ov-card">
@@ -1216,11 +1232,11 @@
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
             </div>
             <div class="ov-title">
-              <h3>초디플레이션 구조</h3>
-              <span>줄어드는 공급, 높아지는 희소성</span>
+              <h3 data-i18n="ov4Title">Hyper-Deflationary Design</h3>
+              <span data-i18n="ov4Sub">Shrinking supply, rising scarcity</span>
             </div>
           </div>
-          <p>매일 공급량이 <strong>2%씩 줄어들고</strong>(매월 +0.1% 증가), 판매된 LXD는 <strong>100% 소각</strong>되어 시간이 갈수록 물량이 귀해집니다.</p>
+          <p data-i18n-html="ov4Body">Daily supply decreases by <strong>2% per day</strong> (+0.1% faster each month), and sold LXD is <strong>100% burned</strong> to deepen scarcity over time.</p>
         </article>
       </div>
     </section>
@@ -1229,23 +1245,23 @@
     <section class="section" id="allocation">
       <div class="section-head">
         <span class="section-kicker">Step 02 · Allocation</span>
-        <h2>돈과 토큰은 어디로 쓰이나요?</h2>
-        <p>BNB 입금 자금과 일일 디플레이션 물량의 배분 비율입니다.</p>
+        <h2 data-i18n="alHeading">Where Do Funds &amp; Tokens Go?</h2>
+        <p data-i18n="alSub">Clear breakdown of BNB inflows and daily deflationary token distribution.</p>
       </div>
 
       <div class="alloc-grid">
         <div class="card">
           <div class="alloc-header">
             <div>
-              <h3>BNB 입금 자금 4대 배분</h3>
-              <p>참여자가 넣은 BNB가 쓰이는 곳</p>
+              <h3 data-i18n="alBnbTitle">BNB Inflow Allocation (4 Parts)</h3>
+              <p data-i18n="alBnbSub">How deposited BNB is allocated</p>
             </div>
-            <span class="pill pill-gold">100% 기준</span>
+            <span class="pill pill-gold" data-i18n="alBnbBadge">100% Basis</span>
           </div>
 
           <div class="donut-wrap">
             <div class="donut">
-              <svg viewBox="0 0 36 36" aria-label="BNB 4대 배분 도넛 차트">
+              <svg viewBox="0 0 36 36" aria-label="BNB Allocation Chart">
                 <circle cx="18" cy="18" r="15.915" fill="none" stroke="var(--border)" stroke-width="3.6" />
                 <circle cx="18" cy="18" r="15.915" fill="none" stroke="var(--c-gold)" stroke-width="3.6" stroke-dasharray="70 30" stroke-dashoffset="0" />
                 <circle cx="18" cy="18" r="15.915" fill="none" stroke="var(--c-indigo)" stroke-width="3.6" stroke-dasharray="10 90" stroke-dashoffset="-70" />
@@ -1254,7 +1270,7 @@
               </svg>
               <div class="donut-center">
                 <strong style="color: var(--c-gold);">70%</strong>
-                <span>핵심 기반 풀<br />직접 투입</span>
+                <span data-i18n-html="alBnbCenter">Core Backing<br />Pool Direct</span>
               </div>
             </div>
           </div>
@@ -1262,35 +1278,35 @@
           <div class="alloc-list">
             <div class="alloc-item">
               <div class="alloc-row">
-                <span class="alloc-label"><i class="dot" style="background: var(--c-gold);"></i>유동성 기반 풀</span>
+                <span class="alloc-label"><i class="dot" style="background: var(--c-gold);"></i><span data-i18n="bnb1T">Liquidity Backing Pool</span></span>
                 <span class="alloc-pct" style="color: var(--c-gold);">70%</span>
               </div>
               <div class="bar"><i style="width: 70%; background: var(--c-gold);"></i></div>
-              <p>LXD 가격을 지탱하는 핵심 금고에 직접 들어갑니다.</p>
+              <p data-i18n="bnb1D">Flows directly into the core vault supporting LXD value.</p>
             </div>
             <div class="alloc-item">
               <div class="alloc-row">
-                <span class="alloc-label"><i class="dot" style="background: var(--c-indigo);"></i>생태계 개발 기금</span>
+                <span class="alloc-label"><i class="dot" style="background: var(--c-indigo);"></i><span data-i18n="bnb2T">Ecosystem Dev Fund</span></span>
                 <span class="alloc-pct" style="color: var(--c-indigo);">10%</span>
               </div>
               <div class="bar"><i style="width: 10%; background: var(--c-indigo);"></i></div>
-              <p>여러 관리자의 승인이 필요한 보안 지갑(멀티시그)으로 관리됩니다.</p>
+              <p data-i18n="bnb2D">Managed via a multi-signature wallet requiring multiple approvals.</p>
             </div>
             <div class="alloc-item">
               <div class="alloc-row">
-                <span class="alloc-label"><i class="dot" style="background: var(--c-teal);"></i>노드 / 커뮤니티 보상</span>
+                <span class="alloc-label"><i class="dot" style="background: var(--c-teal);"></i><span data-i18n="bnb3T">Node / Community Rewards</span></span>
                 <span class="alloc-pct" style="color: var(--c-teal);">10%</span>
               </div>
               <div class="bar"><i style="width: 10%; background: var(--c-teal);"></i></div>
-              <p>커뮤니티 활성화에 기여한 참여자에게 보안 지갑에서 지급됩니다.</p>
+              <p data-i18n="bnb3D">Paid from a multi-sig wallet to contributors who grow the community.</p>
             </div>
             <div class="alloc-item">
               <div class="alloc-row">
-                <span class="alloc-label"><i class="dot" style="background: var(--c-orange);"></i>자동 LUX 바이백</span>
+                <span class="alloc-label"><i class="dot" style="background: var(--c-orange);"></i><span data-i18n="bnb4T">Auto LUX Buyback</span></span>
                 <span class="alloc-pct" style="color: var(--c-orange);">10%</span>
               </div>
               <div class="bar"><i style="width: 10%; background: var(--c-orange);"></i></div>
-              <p>시장에서 LUX를 자동 매수해 생태계 풀로 넣습니다.</p>
+              <p data-i18n="bnb4D">Automatically buys LUX from the market and feeds the ecosystem pool.</p>
             </div>
           </div>
         </div>
@@ -1298,15 +1314,15 @@
         <div class="card">
           <div class="alloc-header">
             <div>
-              <h3>일일 디플레이션 물량 배분</h3>
-              <p>매일 2% 감소 (매월 +0.1% 가속)</p>
+              <h3 data-i18n="alDefTitle">Daily Deflation Split</h3>
+              <p data-i18n="alDefSub">2% daily reduction (+0.1% monthly acceleration)</p>
             </div>
-            <span class="pill pill-rose">매일 실행</span>
+            <span class="pill pill-rose" data-i18n="alDefBadge">Daily</span>
           </div>
 
           <div class="donut-wrap">
             <div class="donut">
-              <svg viewBox="0 0 36 36" aria-label="일일 디플레이션 물량 배분 도넛 차트">
+              <svg viewBox="0 0 36 36" aria-label="Daily Deflation Chart">
                 <circle cx="18" cy="18" r="15.915" fill="none" stroke="var(--border)" stroke-width="3.6" />
                 <circle cx="18" cy="18" r="15.915" fill="none" stroke="var(--c-rose)" stroke-width="3.6" stroke-dasharray="40 60" stroke-dashoffset="0" />
                 <circle cx="18" cy="18" r="15.915" fill="none" stroke="var(--c-sky)" stroke-width="3.6" stroke-dasharray="40 60" stroke-dashoffset="-40" />
@@ -1314,7 +1330,7 @@
               </svg>
               <div class="donut-center">
                 <strong style="color: var(--c-rose);">40%</strong>
-                <span>매일 영구 소각<br />희소성 강화</span>
+                <span data-i18n-html="alDefCenter">Burned Daily<br />Stronger Scarcity</span>
               </div>
             </div>
           </div>
@@ -1322,27 +1338,27 @@
           <div class="alloc-list">
             <div class="alloc-item">
               <div class="alloc-row">
-                <span class="alloc-label"><i class="dot" style="background: var(--c-rose);"></i>소각 (Burn)</span>
+                <span class="alloc-label"><i class="dot" style="background: var(--c-rose);"></i><span data-i18n="def1T">Burn</span></span>
                 <span class="alloc-pct" style="color: var(--c-rose);">40%</span>
               </div>
               <div class="bar"><i style="width: 40%; background: var(--c-rose);"></i></div>
-              <p>매일 영구적으로 없애버려 남은 토큰의 가격 상승을 지지합니다.</p>
+              <p data-i18n="def1D">Permanently removed every day to support remaining token value.</p>
             </div>
             <div class="alloc-item">
               <div class="alloc-row">
-                <span class="alloc-label"><i class="dot" style="background: var(--c-sky);"></i>해시레이트 풀 (Hashrate Pool)</span>
+                <span class="alloc-label"><i class="dot" style="background: var(--c-sky);"></i><span data-i18n="def2T">Hashrate Pool</span></span>
                 <span class="alloc-pct" style="color: var(--c-sky);">40%</span>
               </div>
               <div class="bar"><i style="width: 40%; background: var(--c-sky);"></i></div>
-              <p>전체 네트워크 대비 내 채굴 지분(해시레이트) 비율대로 공평하게 분배됩니다.</p>
+              <p data-i18n="def2D">Distributed fairly based on your share of total network hashrate.</p>
             </div>
             <div class="alloc-item">
               <div class="alloc-row">
-                <span class="alloc-label"><i class="dot" style="background: var(--c-emerald);"></i>생태계 풀 (Ecosystem Pool)</span>
+                <span class="alloc-label"><i class="dot" style="background: var(--c-emerald);"></i><span data-i18n="def3T">Ecosystem Pool</span></span>
                 <span class="alloc-pct" style="color: var(--c-emerald);">20%</span>
               </div>
               <div class="bar"><i style="width: 20%; background: var(--c-emerald);"></i></div>
-              <p>투표, Web3, GameFi, AI 에이전트 등 생태계 활동 보상으로 공급됩니다.</p>
+              <p data-i18n="def3D">Rewards governance voting, Web3, GameFi, and AI agent participation.</p>
             </div>
           </div>
         </div>
@@ -1353,21 +1369,21 @@
     <section class="section" id="calculator">
       <div class="section-head">
         <span class="section-kicker">Step 03 · Calculator</span>
-        <h2>내 수익 한도(Exit Cap) 계산기</h2>
-        <p>슬라이더를 움직이거나 숫자를 입력해 구간별 최대 수령 한도를 확인하세요.</p>
+        <h2 data-i18n="calcHeading">Exit Cap Calculator</h2>
+        <p data-i18n="calcSub">Move the slider or enter an amount to check your maximum payout cap.</p>
       </div>
 
       <div class="card calc-card">
         <div class="calc-grid">
           <div>
             <div class="input-row">
-              <label for="bnbInput">입금할 BNB 수량</label>
+              <label for="bnbInput" data-i18n="calcInputLabel">BNB Deposit Amount</label>
               <div class="num-box">
                 <input type="number" id="bnbInput" min="0.1" max="100" step="0.1" value="5" inputmode="decimal" />
                 <span>BNB</span>
               </div>
             </div>
-            <input type="range" id="bnbSlider" min="0.1" max="20" step="0.1" value="5" aria-label="BNB 수량 슬라이더" />
+            <input type="range" id="bnbSlider" min="0.1" max="20" step="0.1" value="5" aria-label="BNB deposit slider" />
             <div class="range-marks">
               <span>0.1</span>
               <span>3.0</span>
@@ -1376,39 +1392,37 @@
             </div>
 
             <div class="preset-grid">
-              <button type="button" class="preset-btn" data-bnb="1">1 BNB<small>2배 구간</small></button>
-              <button type="button" class="preset-btn active" data-bnb="5">5 BNB<small>2.5배 구간</small></button>
-              <button type="button" class="preset-btn" data-bnb="12">12 BNB<small>3배 구간</small></button>
+              <button type="button" class="preset-btn" data-bnb="1">1 BNB<small data-i18n="preset2x">2x Tier</small></button>
+              <button type="button" class="preset-btn active" data-bnb="5">5 BNB<small data-i18n="preset25x">2.5x Tier</small></button>
+              <button type="button" class="preset-btn" data-bnb="12">12 BNB<small data-i18n="preset3x">3x Tier</small></button>
             </div>
 
             <div class="boost-note">
               <strong class="title">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                매일 +1% 해시레이트 부스트
+                <span data-i18n="boostTitle">Daily +1% Hashrate Boost</span>
               </strong>
-              채굴 효율이 매일 1%씩 자동 증가합니다. (1일 차 100U → <strong>100</strong>, 2일 차 100U → <strong>101</strong>)
-              늦게 참여해도 의미 있는 수익을 확보하도록 설계되었습니다.
+              <span data-i18n-html="boostBody">Mining efficiency automatically increases by 1% each day (Day 1: 100U → <strong>100</strong>, Day 2: 100U → <strong>101</strong>), helping later participants remain competitive.</span>
             </div>
           </div>
 
           <div class="result-panel">
-            <span class="tier-badge" id="tierBadge">3.1 ~ 10 BNB 구간</span>
-            <p class="cap-label">적용되는 수익 한도 배수</p>
+            <span class="tier-badge" id="tierBadge">3.1 – 10 BNB Tier</span>
+            <p class="cap-label" data-i18n="calcMultLabel">Applicable Exit Cap Multiplier</p>
             <div class="multiplier" id="multiplierText">2.5x</div>
 
             <div class="result-metrics">
               <div class="metric-box">
-                <span>내 입금 수량</span>
+                <span data-i18n="calcDepositLbl">Your Deposit</span>
                 <strong id="inputDisplay">5.0<small>BNB</small></strong>
               </div>
               <div class="metric-box highlight">
-                <span>최대 수령 가능</span>
+                <span data-i18n="calcMaxLbl">Max Exit Cap</span>
                 <strong id="exitCapDisplay">12.5<small>BNB</small></strong>
               </div>
             </div>
-            <p class="disclaimer">
-              * 보상 청구 시점의 실시간 LXD 가격으로 수익 가치를 계산하며, 상한에 도달하면 자동 종료됩니다.
-              이해 돕기용 시뮬레이션이며 수익을 보장하지 않습니다.
+            <p class="disclaimer" data-i18n="calcDisclaimer">
+              * Payout value is calculated at the live LXD price upon claim and stops automatically at the cap. For illustrative purposes only—not a guarantee of returns.
             </p>
           </div>
         </div>
@@ -1419,20 +1433,20 @@
     <section class="section" id="floor-price">
       <div class="section-head">
         <span class="section-kicker">Step 04 · Floor Logic</span>
-        <h2>가격 하한선이 올라가는 원리</h2>
-        <p>기반 풀(금고)이 커지고 토큰 수는 줄어드는 4단계 선순환 구조입니다.</p>
+        <h2 data-i18n="flHeading">How the Price Floor Rises</h2>
+        <p data-i18n="flSub">A four-step cycle where backing reserves grow while circulating tokens shrink.</p>
       </div>
 
       <div class="card formula-card">
-        <div class="formula-label">Rising Floor 공식</div>
+        <div class="formula-label" data-i18n="flFormulaLabel">Rising Floor Formula</div>
         <div class="formula-row">
-          <div class="formula-term up">기반 풀 가치 <small>(증가 ↑)</small></div>
+          <div class="formula-term up" data-i18n-html="flNumerator">Backing Pool Value <small>(Up ↑)</small></div>
           <span class="formula-op">÷</span>
-          <div class="formula-term down">(총 공급량 - 소각량) <small>(감소 ↓)</small></div>
+          <div class="formula-term down" data-i18n-html="flDenominator">(Total Supply − Burned) <small>(Down ↓)</small></div>
         </div>
-        <p class="formula-desc">
-          분자(금고 자금)는 커지고 분모(남은 토큰 수)는 줄어들기 때문에,
-          이론상 <strong>최소 기준 가격(바닥 가격)</strong>이 꾸준히 올라가게 됩니다.
+        <p class="formula-desc" data-i18n-html="flFormulaDesc">
+          Because the numerator (pool reserves) grows while the denominator (remaining tokens) shrinks,
+          the theoretical <strong>minimum floor price</strong> trends steadily upward.
         </p>
       </div>
 
@@ -1440,29 +1454,29 @@
         <article class="card step-card">
           <div class="step-num">1</div>
           <div>
-            <h3>매일 2% 초디플레이션</h3>
-            <p>매일 발행량이 2%씩 줄어들고, 매월 감소 속도가 <strong>+0.1%씩 더 빨라집니다.</strong> 방출량이 유통량의 1%를 넘지 못하게 통제합니다.</p>
+            <h3 data-i18n="st1T">2% Daily Hyper-Deflation</h3>
+            <p data-i18n-html="st1D">Daily emissions drop by 2% per day, accelerating by <strong>+0.1% each month</strong>, with output capped below 1% of circulating supply.</p>
           </div>
         </article>
         <article class="card step-card">
           <div class="step-num">2</div>
           <div>
-            <h3>매도 시 90% BNB &amp; 100% 소각</h3>
-            <p>LXD를 팔면 <strong>90%의 BNB</strong>를 돌려받고, 이때 판매된 <strong>LXD는 100% 영구 소각</strong>되어 오히려 희소성이 높아집니다.</p>
+            <h3 data-i18n="st2T">90% BNB Out &amp; 100% Burn on Sell</h3>
+            <p data-i18n-html="st2D">Selling LXD returns <strong>90% in BNB</strong> while the sold <strong>LXD is 100% permanently burned</strong>, increasing scarcity.</p>
           </div>
         </article>
         <article class="card step-card">
           <div class="step-num">3</div>
           <div>
-            <h3>2차 시장 거래세 10%</h3>
-            <p>외부 시장에서 LXD를 사고팔 때 발생하는 <strong>10% 거래세</strong>가 LXD/LUX 기반 풀 금고에 쌓여 가격을 받쳐줍니다.</p>
+            <h3 data-i18n="st3T">10% Secondary Market Tax</h3>
+            <p data-i18n-html="st3D">A <strong>10% trading tax</strong> on external LXD trades flows back into the LXD/LUX backing vault to reinforce liquidity.</p>
           </div>
         </article>
         <article class="card step-card">
           <div class="step-num">4</div>
           <div>
-            <h3>자동 바이백 &amp; 나선형 상승</h3>
-            <p>입금액 10%로 자동 매수한 LUX 중 <strong>2%는 노드 보상, 98%는 LXD 재매수</strong>(50% 소각, 50% 금고 환원)에 쓰입니다.</p>
+            <h3 data-i18n="st4T">Auto Buyback &amp; Spiral Flywheel</h3>
+            <p data-i18n-html="st4D">LUX bought with 10% of inflows splits <strong>2% to node rewards and 98% to LXD buybacks</strong> (50% burned, 50% returned to the vault).</p>
           </div>
         </article>
       </div>
@@ -1472,23 +1486,23 @@
     <section class="section" id="marketing">
       <div class="section-head">
         <span class="section-kicker">Marketing Kit</span>
-        <h2>바로 쓰는 홍보 핵심 문구</h2>
-        <p>복사 버튼을 눌러 카톡·텔레그램·블로그에 붙여넣으세요.</p>
+        <h2 data-i18n="mkHeading">Ready-to-Use Key Messages</h2>
+        <p data-i18n="mkSub">Tap Copy to paste into Telegram, KakaoTalk, X, or blog posts.</p>
       </div>
 
       <div class="card">
         <div class="copy-list">
           <div class="copy-item">
-            <p id="copyText1">"공정하고 투명한 100% 온체인 채굴! 사전 판매도, 팀 독식 물량도 없는 LUXDAO."</p>
-            <button type="button" class="copy-btn" data-target="copyText1">복사하기</button>
+            <p id="copyText1" data-i18n="mk1">"Fair and transparent 100% on-chain mining—LUXDAO has zero presale and zero team allocation."</p>
+            <button type="button" class="copy-btn" data-target="copyText1" data-i18n="copyBtn">Copy</button>
           </div>
           <div class="copy-item">
-            <p id="copyText2">"팔수록 귀해지는 구조! 매도된 LXD 100% 소각과 매일 2% 디플레이션으로 가격 하한선을 높입니다."</p>
-            <button type="button" class="copy-btn" data-target="copyText2">복사하기</button>
+            <p id="copyText2" data-i18n="mk2">"Built to get scarcer as it trades: 100% burn on sold LXD plus 2% daily deflation lifts the price floor."</p>
+            <button type="button" class="copy-btn" data-target="copyText2" data-i18n="copyBtn">Copy</button>
           </div>
           <div class="copy-item">
-            <p id="copyText3">"늦게 시작해도 유리한 매일 +1% 해시레이트 부스트! 구간별 최대 3배(3x) 수익 상한(Exit Cap) 적용."</p>
-            <button type="button" class="copy-btn" data-target="copyText3">복사하기</button>
+            <p id="copyText3" data-i18n="mk3">"Even latecomers stay competitive with a daily +1% hashrate boost and tiered Exit Caps up to 3x."</p>
+            <button type="button" class="copy-btn" data-target="copyText3" data-i18n="copyBtn">Copy</button>
           </div>
         </div>
       </div>
@@ -1498,57 +1512,57 @@
     <section class="section" id="glossary">
       <div class="section-head">
         <span class="section-kicker">Step 05 · Glossary</span>
-        <h2>초보자용 쉬운 용어 사전</h2>
-        <p>궁금한 용어를 터치해서 쉬운 설명을 펼쳐보세요.</p>
+        <h2 data-i18n="glHeading">Simple Glossary for Beginners</h2>
+        <p data-i18n="glSub">Tap any term to expand a plain-language explanation.</p>
       </div>
 
       <div class="accordion" id="glossaryAccordion">
         <div class="acc-item open">
           <button type="button" class="acc-btn" aria-expanded="true">
-            <span>DAO (탈중앙화 자율 조직)</span>
+            <span data-i18n="g1T">DAO (Decentralized Autonomous Organization)</span>
             <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
-          <div class="acc-panel"><div class="acc-body"><p>특정 회사 사장님이 혼자 결정하는 것이 아니라, 참여자들이 투표를 통해 함께 운영하고 기여한 만큼 수익을 나누는 커뮤니티 조직입니다.</p></div></div>
+          <div class="acc-panel"><div class="acc-body"><p data-i18n="g1D">A community organization governed by member votes rather than a single company owner, sharing rewards according to contribution.</p></div></div>
         </div>
 
         <div class="acc-item">
           <button type="button" class="acc-btn" aria-expanded="false">
-            <span>온체인 (On-Chain)</span>
+            <span data-i18n="g2T">On-Chain</span>
             <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
-          <div class="acc-panel"><div class="acc-body"><p>모든 거래와 보상 기록이 조작할 수 없는 블록체인 위에 직접 기록되고 자동으로 실행되는 투명한 방식을 뜻합니다.</p></div></div>
+          <div class="acc-panel"><div class="acc-body"><p data-i18n="g2D">Transactions and rewards recorded and executed directly on a tamper-resistant blockchain for full transparency.</p></div></div>
         </div>
 
         <div class="acc-item">
           <button type="button" class="acc-btn" aria-expanded="false">
-            <span>디플레이션 (Deflation)</span>
+            <span data-i18n="g3T">Deflation</span>
             <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
-          <div class="acc-panel"><div class="acc-body"><p>시장에 풀리는 토큰의 양이 점점 줄어드는 현상입니다. 수요가 같거나 늘어날 때 물건이 귀해져서 가격이 오르는 힘이 생깁니다.</p></div></div>
+          <div class="acc-panel"><div class="acc-body"><p data-i18n="g3D">A steady reduction in token supply over time. With stable or growing demand, greater scarcity supports upward price pressure.</p></div></div>
         </div>
 
         <div class="acc-item">
           <button type="button" class="acc-btn" aria-expanded="false">
-            <span>소각 (Burn)</span>
+            <span data-i18n="g4T">Burn</span>
             <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
-          <div class="acc-panel"><div class="acc-body"><p>토큰을 아무도 꺼낼 수 없는 지갑(블랙홀)으로 보내 영구히 없애버리는 것입니다. 전체 유통량을 줄여 남은 토큰의 가치를 높입니다.</p></div></div>
+          <div class="acc-panel"><div class="acc-body"><p data-i18n="g4D">Permanently sending tokens to an unspendable dead wallet to reduce circulating supply and raise scarcity for remaining tokens.</p></div></div>
         </div>
 
         <div class="acc-item">
           <button type="button" class="acc-btn" aria-expanded="false">
-            <span>해시레이트 (Hashrate)</span>
+            <span data-i18n="g5T">Hashrate</span>
             <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
-          <div class="acc-panel"><div class="acc-body"><p>쉽게 말해 '내 채굴 권리 점수'입니다. 이 점수가 높을수록 매일 풀리는 LXD 보상을 더 큰 비율로 나눠 받게 됩니다.</p></div></div>
+          <div class="acc-panel"><div class="acc-body"><p data-i18n="g5D">Think of it as your mining share score. A higher share earns a larger portion of the daily LXD reward pool.</p></div></div>
         </div>
 
         <div class="acc-item">
           <button type="button" class="acc-btn" aria-expanded="false">
-            <span>Exit Cap (출구 상한)</span>
+            <span data-i18n="g6T">Exit Cap</span>
             <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
-          <div class="acc-panel"><div class="acc-body"><p>한 번 입금했을 때 받을 수 있는 최대 수익 배수(2배~3배)입니다. 상한이 있어야 특정인이 독식하지 않고 생태계가 오래 유지됩니다.</p></div></div>
+          <div class="acc-panel"><div class="acc-body"><p data-i18n="g6D">The maximum payout multiple (2x–3x) per deposit. Capping individual payouts prevents dominance and supports long-term sustainability.</p></div></div>
         </div>
       </div>
     </section>
@@ -1556,43 +1570,317 @@
 
   <footer class="site-footer">
     <div class="container">
-      <strong>LUXDAO System Overview · 모바일 최적화 문서</strong>
-      본 문서는 인포그래픽을 쉽게 이해할 수 있도록 재구성한 자료이며, 투자 권유나 수익 보장을 의미하지 않습니다.<br />
-      <a href="./index.html">전체 공개 문서 목록 보기</a>
+      <strong data-i18n="ftTitle">LUXDAO System Overview · Mobile-Optimized Document</strong>
+      <span data-i18n="ftDesc">This document reorganizes the project infographic for easy reading and does not constitute investment advice or a guarantee of returns.</span><br />
+      <a href="./index.html" data-i18n="ftLink">View all public docs</a>
     </div>
   </footer>
 
   <!-- Mobile Bottom Navigation -->
-  <nav class="bottom-nav" aria-label="모바일 빠른 이동">
+  <nav class="bottom-nav" aria-label="Mobile quick navigation">
     <div class="bottom-nav-inner">
       <a href="#summary">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
-        <span>개요</span>
+        <span data-i18n="mSummary">Overview</span>
       </a>
       <a href="#allocation">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
-        <span>배분</span>
+        <span data-i18n="mAllocation">Split</span>
       </a>
       <a href="#calculator" class="is-primary">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
-        <span>계산기</span>
+        <span data-i18n="mCalculator">Calc</span>
       </a>
       <a href="#floor-price">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-        <span>원리</span>
+        <span data-i18n="mFloor">Floor</span>
       </a>
       <a href="#glossary">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-        <span>용어</span>
+        <span data-i18n="mGlossary">Terms</span>
       </a>
     </div>
   </nav>
 
-  <div class="toast" id="toast" role="status" aria-live="polite">홍보 문구가 복사되었습니다.</div>
+  <div class="toast" id="toast" role="status" aria-live="polite">Copied to clipboard.</div>
 
   <script>
-    // 1. Theme toggle
+    // --- i18n Dictionary (Default: English) ---
+    const I18N = {
+      en: {
+        docTitle: 'LUXDAO Architecture & Marketing Overview',
+        brandSub: 'System & Marketing Guide',
+        navSummary: 'Overview',
+        navAllocation: 'Allocation',
+        navCalculator: 'Calculator',
+        navFloor: 'Floor Logic',
+        navMarketing: 'Copy Kit',
+        navGlossary: 'Glossary',
+        navDocs: 'Docs',
+        heroBadge: 'Fair · Transparent · 100% On-Chain Mining',
+        heroTitle: 'Understand <span class="hl">LUXDAO</span><br />in One Minute',
+        heroLead: 'Built on the <strong>LUX (1B supply)</strong> ecosystem, a total of <strong>100M LXD</strong> is issued solely through on-chain mining—with zero presale and zero team allocation.',
+        heroCtaPrimary: 'Calculate My Exit Cap',
+        heroCtaSecondary: 'Read Core Summary',
+        statSupply: 'Total LXD Supply',
+        statZeroVal: '0',
+        statZeroLbl: 'Presale & Team',
+        statPool: 'To Backing Pool',
+        statCapVal: 'Up to 3x',
+        statCapLbl: 'Tiered Exit Cap',
+        ovHeading: 'LUXDAO at a Glance',
+        ovSub: 'Four core pillars explained in plain language instead of dense jargon.',
+        ov1Title: '100M Total LXD Supply',
+        ov1Sub: 'Linked with the 1B LUX ecosystem',
+        ov1Body: 'Supply is hard-capped at <strong>100 million LXD</strong> with no arbitrary minting. It grows alongside the existing LUX ecosystem.',
+        ov2Title: 'Zero Presale & Team Allocation',
+        ov2Sub: 'Same starting line for everyone',
+        ov2Body: 'Neither the dev team nor early insiders hold discounted allocations. Every participant starts under the exact same rules.',
+        ov3Title: '100% On-Chain Mining',
+        ov3Sub: 'Transparent automated rewards',
+        ov3Body: 'Every LXD token enters circulation exclusively through <strong>automated on-chain mining rewards</strong> proportional to participation.',
+        ov4Title: 'Hyper-Deflationary Design',
+        ov4Sub: 'Shrinking supply, rising scarcity',
+        ov4Body: 'Daily supply decreases by <strong>2% per day</strong> (+0.1% faster each month), and sold LXD is <strong>100% burned</strong> to deepen scarcity over time.',
+        alHeading: 'Where Do Funds & Tokens Go?',
+        alSub: 'Clear breakdown of BNB inflows and daily deflationary token distribution.',
+        alBnbTitle: 'BNB Inflow Allocation (4 Parts)',
+        alBnbSub: 'How deposited BNB is allocated',
+        alBnbBadge: '100% Basis',
+        alBnbCenter: 'Core Backing<br />Pool Direct',
+        bnb1T: 'Liquidity Backing Pool',
+        bnb1D: 'Flows directly into the core vault supporting LXD value.',
+        bnb2T: 'Ecosystem Dev Fund',
+        bnb2D: 'Managed via a multi-signature wallet requiring multiple approvals.',
+        bnb3T: 'Node / Community Rewards',
+        bnb3D: 'Paid from a multi-sig wallet to contributors who grow the community.',
+        bnb4T: 'Auto LUX Buyback',
+        bnb4D: 'Automatically buys LUX from the market and feeds the ecosystem pool.',
+        alDefTitle: 'Daily Deflation Split',
+        alDefSub: '2% daily reduction (+0.1% monthly acceleration)',
+        alDefBadge: 'Daily',
+        alDefCenter: 'Burned Daily<br />Stronger Scarcity',
+        def1T: 'Burn',
+        def1D: 'Permanently removed every day to support remaining token value.',
+        def2T: 'Hashrate Pool',
+        def2D: 'Distributed fairly based on your share of total network hashrate.',
+        def3T: 'Ecosystem Pool',
+        def3D: 'Rewards governance voting, Web3, GameFi, and AI agent participation.',
+        calcHeading: 'Exit Cap Calculator',
+        calcSub: 'Move the slider or enter an amount to check your maximum payout cap.',
+        calcInputLabel: 'BNB Deposit Amount',
+        preset2x: '2x Tier',
+        preset25x: '2.5x Tier',
+        preset3x: '3x Tier',
+        boostTitle: 'Daily +1% Hashrate Boost',
+        boostBody: 'Mining efficiency automatically increases by 1% each day (Day 1: 100U → <strong>100</strong>, Day 2: 100U → <strong>101</strong>), helping later participants remain competitive.',
+        calcMultLabel: 'Applicable Exit Cap Multiplier',
+        calcDepositLbl: 'Your Deposit',
+        calcMaxLbl: 'Max Exit Cap',
+        calcDisclaimer: '* Payout value is calculated at the live LXD price upon claim and stops automatically at the cap. For illustrative purposes only—not a guarantee of returns.',
+        tierLow: '0.1 – 3 BNB Tier',
+        tierMid: '3.1 – 10 BNB Tier',
+        tierHigh: '10.1+ BNB Tier',
+        flHeading: 'How the Price Floor Rises',
+        flSub: 'A four-step cycle where backing reserves grow while circulating tokens shrink.',
+        flFormulaLabel: 'Rising Floor Formula',
+        flNumerator: 'Backing Pool Value <small>(Up ↑)</small>',
+        flDenominator: '(Total Supply − Burned) <small>(Down ↓)</small>',
+        flFormulaDesc: 'Because the numerator (pool reserves) grows while the denominator (remaining tokens) shrinks, the theoretical <strong>minimum floor price</strong> trends steadily upward.',
+        st1T: '2% Daily Hyper-Deflation',
+        st1D: 'Daily emissions drop by 2% per day, accelerating by <strong>+0.1% each month</strong>, with output capped below 1% of circulating supply.',
+        st2T: '90% BNB Out & 100% Burn on Sell',
+        st2D: 'Selling LXD returns <strong>90% in BNB</strong> while the sold <strong>LXD is 100% permanently burned</strong>, increasing scarcity.',
+        st3T: '10% Secondary Market Tax',
+        st3D: 'A <strong>10% trading tax</strong> on external LXD trades flows back into the LXD/LUX backing vault to reinforce liquidity.',
+        st4T: 'Auto Buyback & Spiral Flywheel',
+        st4D: 'LUX bought with 10% of inflows splits <strong>2% to node rewards and 98% to LXD buybacks</strong> (50% burned, 50% returned to the vault).',
+        mkHeading: 'Ready-to-Use Key Messages',
+        mkSub: 'Tap Copy to paste into Telegram, KakaoTalk, X, or blog posts.',
+        mk1: '"Fair and transparent 100% on-chain mining—LUXDAO has zero presale and zero team allocation."',
+        mk2: '"Built to get scarcer as it trades: 100% burn on sold LXD plus 2% daily deflation lifts the price floor."',
+        mk3: '"Even latecomers stay competitive with a daily +1% hashrate boost and tiered Exit Caps up to 3x."',
+        copyBtn: 'Copy',
+        copiedBtn: 'Copied',
+        toastCopied: 'Copied to clipboard.',
+        toastFail: 'Copy failed. Please select and copy manually.',
+        glHeading: 'Simple Glossary for Beginners',
+        glSub: 'Tap any term to expand a plain-language explanation.',
+        g1T: 'DAO (Decentralized Autonomous Organization)',
+        g1D: 'A community organization governed by member votes rather than a single company owner, sharing rewards according to contribution.',
+        g2T: 'On-Chain',
+        g2D: 'Transactions and rewards recorded and executed directly on a tamper-resistant blockchain for full transparency.',
+        g3T: 'Deflation',
+        g3D: 'A steady reduction in token supply over time. With stable or growing demand, greater scarcity supports upward price pressure.',
+        g4T: 'Burn',
+        g4D: 'Permanently sending tokens to an unspendable dead wallet to reduce circulating supply and raise scarcity for remaining tokens.',
+        g5T: 'Hashrate',
+        g5D: 'Think of it as your mining share score. A higher share earns a larger portion of the daily LXD reward pool.',
+        g6T: 'Exit Cap',
+        g6D: 'The maximum payout multiple (2x–3x) per deposit. Capping individual payouts prevents dominance and supports long-term sustainability.',
+        ftTitle: 'LUXDAO System Overview · Mobile-Optimized Document',
+        ftDesc: 'This document reorganizes the project infographic for easy reading and does not constitute investment advice or a guarantee of returns.',
+        ftLink: 'View all public docs',
+        mSummary: 'Overview',
+        mAllocation: 'Split',
+        mCalculator: 'Calc',
+        mFloor: 'Floor',
+        mGlossary: 'Terms',
+      },
+      ko: {
+        docTitle: 'LUXDAO 구조 및 마케팅 설명서',
+        brandSub: '구조 및 마케팅 설명서',
+        navSummary: '개요',
+        navAllocation: '자금 배분',
+        navCalculator: '수익 계산기',
+        navFloor: '가격 원리',
+        navMarketing: '홍보 문구',
+        navGlossary: '용어 사전',
+        navDocs: '문서 목록',
+        heroBadge: '공정 · 투명 · 100% 온체인 채굴',
+        heroTitle: '누구나 1분 만에 이해하는<br /><span class="hl">LUXDAO</span> 구조',
+        heroLead: '기존 <strong>LUX(10억 개)</strong> 생태계를 기반으로 총 <strong>1억 개(100M)의 LXD</strong>를 사전 판매·팀 물량 없이 오직 채굴로만 발행하는 탈중앙화 커뮤니티 모델입니다.',
+        heroCtaPrimary: '내 수익 한도 계산하기',
+        heroCtaSecondary: '핵심 요약 먼저 보기',
+        statSupply: 'LXD 총 발행량',
+        statZeroVal: '0개',
+        statZeroLbl: '사전판매·팀 물량',
+        statPool: '유동성 기반 풀 투입',
+        statCapVal: '최대 3x',
+        statCapLbl: '구간별 Exit Cap',
+        ovHeading: '한눈에 보는 LUXDAO 핵심',
+        ovSub: '어려운 용어 대신 직관적인 기준으로 4가지 핵심 구조를 정리했습니다.',
+        ov1Title: 'LXD 총 1억 개 (100M)',
+        ov1Sub: '10억 개 LUX 생태계와 연동',
+        ov1Body: '발행량이 <strong>1억 개</strong>로 고정되어 임의로 추가 발행할 수 없습니다. 기존 LUX 생태계와 맞물려 가치를 키웁니다.',
+        ov2Title: '사전판매·팀 물량 0개',
+        ov2Sub: '누구나 똑같은 출발선',
+        ov2Body: '개발팀이나 초기 투자자가 미리 선점한 물량이 전혀 없습니다. 특혜 없이 모든 참여자가 동일한 규칙으로 시작합니다.',
+        ov3Title: '100% 온체인 채굴',
+        ov3Sub: '투명한 자동 보상 시스템',
+        ov3Body: '모든 LXD 토큰은 오직 블록체인 위에서 참여한 기여도에 따라 <strong>자동 채굴 보상으로만</strong> 시장에 공급됩니다.',
+        ov4Title: '초디플레이션 구조',
+        ov4Sub: '줄어드는 공급, 높아지는 희소성',
+        ov4Body: '매일 공급량이 <strong>2%씩 줄어들고</strong>(매월 +0.1% 증가), 판매된 LXD는 <strong>100% 소각</strong>되어 시간이 갈수록 물량이 귀해집니다.',
+        alHeading: '돈과 토큰은 어디로 쓰이나요?',
+        alSub: 'BNB 입금 자금과 일일 디플레이션 물량의 배분 비율입니다.',
+        alBnbTitle: 'BNB 입금 자금 4대 배분',
+        alBnbSub: '참여자가 넣은 BNB가 쓰이는 곳',
+        alBnbBadge: '100% 기준',
+        alBnbCenter: '핵심 기반 풀<br />직접 투입',
+        bnb1T: '유동성 기반 풀',
+        bnb1D: 'LXD 가격을 지탱하는 핵심 금고에 직접 들어갑니다.',
+        bnb2T: '생태계 개발 기금',
+        bnb2D: '여러 관리자의 승인이 필요한 보안 지갑(멀티시그)으로 관리됩니다.',
+        bnb3T: '노드 / 커뮤니티 보상',
+        bnb3D: '커뮤니티 활성화에 기여한 참여자에게 보안 지갑에서 지급됩니다.',
+        bnb4T: '자동 LUX 바이백',
+        bnb4D: '시장에서 LUX를 자동 매수해 생태계 풀로 넣습니다.',
+        alDefTitle: '일일 디플레이션 물량 배분',
+        alDefSub: '매일 2% 감소 (매월 +0.1% 가속)',
+        alDefBadge: '매일 실행',
+        alDefCenter: '매일 영구 소각<br />희소성 강화',
+        def1T: '소각 (Burn)',
+        def1D: '매일 영구적으로 없애버려 남은 토큰의 가격 상승을 지지합니다.',
+        def2T: '해시레이트 풀 (Hashrate Pool)',
+        def2D: '전체 네트워크 대비 내 채굴 지분(해시레이트) 비율대로 공평하게 분배됩니다.',
+        def3T: '생태계 풀 (Ecosystem Pool)',
+        def3D: '투표, Web3, GameFi, AI 에이전트 등 생태계 활동 보상으로 공급됩니다.',
+        calcHeading: '내 수익 한도(Exit Cap) 계산기',
+        calcSub: '슬라이더를 움직이거나 숫자를 입력해 구간별 최대 수령 한도를 확인하세요.',
+        calcInputLabel: '입금할 BNB 수량',
+        preset2x: '2배 구간',
+        preset25x: '2.5배 구간',
+        preset3x: '3배 구간',
+        boostTitle: '매일 +1% 해시레이트 부스트',
+        boostBody: '채굴 효율이 매일 1%씩 자동 증가합니다. (1일 차 100U → <strong>100</strong>, 2일 차 100U → <strong>101</strong>) 늦게 참여해도 의미 있는 수익을 확보하도록 설계되었습니다.',
+        calcMultLabel: '적용되는 수익 한도 배수',
+        calcDepositLbl: '내 입금 수량',
+        calcMaxLbl: '최대 수령 가능',
+        calcDisclaimer: '* 보상 청구 시점의 실시간 LXD 가격으로 수익 가치를 계산하며, 상한에 도달하면 자동 종료됩니다. 이해 돕기용 시뮬레이션이며 수익을 보장하지 않습니다.',
+        tierLow: '0.1 ~ 3 BNB 구간',
+        tierMid: '3.1 ~ 10 BNB 구간',
+        tierHigh: '10.1 BNB 이상 구간',
+        flHeading: '가격 하한선이 올라가는 원리',
+        flSub: '기반 풀(금고)이 커지고 토큰 수는 줄어드는 4단계 선순환 구조입니다.',
+        flFormulaLabel: 'Rising Floor 공식',
+        flNumerator: '기반 풀 가치 <small>(증가 ↑)</small>',
+        flDenominator: '(총 공급량 - 소각량) <small>(감소 ↓)</small>',
+        flFormulaDesc: '분자(금고 자금)는 커지고 분모(남은 토큰 수)는 줄어들기 때문에, 이론상 <strong>최소 기준 가격(바닥 가격)</strong>이 꾸준히 올라가게 됩니다.',
+        st1T: '매일 2% 초디플레이션',
+        st1D: '매일 발행량이 2%씩 줄어들고, 매월 감소 속도가 <strong>+0.1%씩 더 빨라집니다.</strong> 방출량이 유통량의 1%를 넘지 못하게 통제합니다.',
+        st2T: '매도 시 90% BNB & 100% 소각',
+        st2D: 'LXD를 팔면 <strong>90%의 BNB</strong>를 돌려받고, 이때 판매된 <strong>LXD는 100% 영구 소각</strong>되어 오히려 희소성이 높아집니다.',
+        st3T: '2차 시장 거래세 10%',
+        st3D: '외부 시장에서 LXD를 사고팔 때 발생하는 <strong>10% 거래세</strong>가 LXD/LUX 기반 풀 금고에 쌓여 가격을 받쳐줍니다.',
+        st4T: '자동 바이백 & 나선형 상승',
+        st4D: '입금액 10%로 자동 매수한 LUX 중 <strong>2%는 노드 보상, 98%는 LXD 재매수</strong>(50% 소각, 50% 금고 환원)에 쓰입니다.',
+        mkHeading: '바로 쓰는 홍보 핵심 문구',
+        mkSub: '복사 버튼을 눌러 카톡·텔레그램·블로그에 붙여넣으세요.',
+        mk1: '"공정하고 투명한 100% 온체인 채굴! 사전 판매도, 팀 독식 물량도 없는 LUXDAO."',
+        mk2: '"팔수록 귀해지는 구조! 매도된 LXD 100% 소각과 매일 2% 디플레이션으로 가격 하한선을 높입니다."',
+        mk3: '"늦게 시작해도 유리한 매일 +1% 해시레이트 부스트! 구간별 최대 3배(3x) 수익 상한(Exit Cap) 적용."',
+        copyBtn: '복사하기',
+        copiedBtn: '복사 완료',
+        toastCopied: '홍보 문구가 복사되었습니다.',
+        toastFail: '복사에 실패했습니다. 직접 선택해 주세요.',
+        glHeading: '초보자용 쉬운 용어 사전',
+        glSub: '궁금한 용어를 터치해서 쉬운 설명을 펼쳐보세요.',
+        g1T: 'DAO (탈중앙화 자율 조직)',
+        g1D: '특정 회사 사장님이 혼자 결정하는 것이 아니라, 참여자들이 투표를 통해 함께 운영하고 기여한 만큼 수익을 나누는 커뮤니티 조직입니다.',
+        g2T: '온체인 (On-Chain)',
+        g2D: '모든 거래와 보상 기록이 조작할 수 없는 블록체인 위에 직접 기록되고 자동으로 실행되는 투명한 방식을 뜻합니다.',
+        g3T: '디플레이션 (Deflation)',
+        g3D: '시장에 풀리는 토큰의 양이 점점 줄어드는 현상입니다. 수요가 같거나 늘어날 때 물건이 귀해져서 가격이 오르는 힘이 생깁니다.',
+        g4T: '소각 (Burn)',
+        g4D: '토큰을 아무도 꺼낼 수 없는 지갑(블랙홀)으로 보내 영구히 없애버리는 것입니다. 전체 유통량을 줄여 남은 토큰의 가치를 높입니다.',
+        g5T: '해시레이트 (Hashrate)',
+        g5D: "쉽게 말해 '내 채굴 권리 점수'입니다. 이 점수가 높을수록 매일 풀리는 LXD 보상을 더 큰 비율로 나눠 받게 됩니다.",
+        g6T: 'Exit Cap (출구 상한)',
+        g6D: '한 번 입금했을 때 받을 수 있는 최대 수익 배수(2배~3배)입니다. 상한이 있어야 특정인이 독식하지 않고 생태계가 오래 유지됩니다.',
+        ftTitle: 'LUXDAO System Overview · 모바일 최적화 문서',
+        ftDesc: '본 문서는 인포그래픽을 쉽게 이해할 수 있도록 재구성한 자료이며, 투자 권유나 수익 보장을 의미하지 않습니다.',
+        ftLink: '전체 공개 문서 목록 보기',
+        mSummary: '개요',
+        mAllocation: '배분',
+        mCalculator: '계산기',
+        mFloor: '원리',
+        mGlossary: '용어',
+      },
+    };
+
     const root = document.documentElement;
+    let currentLang = localStorage.getItem('luxdao-lang') === 'ko' ? 'ko' : 'en';
+
+    function applyLang(lang) {
+      currentLang = lang === 'ko' ? 'ko' : 'en';
+      const dict = I18N[currentLang];
+      root.setAttribute('lang', currentLang);
+      document.title = dict.docTitle;
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.dataset.i18n;
+        if (dict[key] !== undefined) el.textContent = dict[key];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+        const key = el.dataset.i18nHtml;
+        if (dict[key] !== undefined) el.innerHTML = dict[key];
+      });
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        const active = btn.dataset.lang === currentLang;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      localStorage.setItem('luxdao-lang', currentLang);
+      calculateExitCap(document.getElementById('bnbInput').value);
+    }
+
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+    });
+
+    // --- 1. Theme toggle ---
     const themeToggle = document.getElementById('themeToggle');
     const themeIcon = document.getElementById('themeIcon');
     const savedTheme = localStorage.getItem('luxdao-theme');
@@ -1613,7 +1901,7 @@
       syncThemeIcon();
     });
 
-    // 2. Exit Cap calculator
+    // --- 2. Exit Cap calculator ---
     const bnbInput = document.getElementById('bnbInput');
     const bnbSlider = document.getElementById('bnbSlider');
     const tierBadge = document.getElementById('tierBadge');
@@ -1623,17 +1911,18 @@
     const presetButtons = document.querySelectorAll('.preset-btn');
 
     function calculateExitCap(raw) {
+      const dict = I18N[currentLang];
       let bnb = parseFloat(raw);
       if (isNaN(bnb) || bnb < 0.1) bnb = 0.1;
 
       let multiplier = 2;
-      let label = '0.1 ~ 3 BNB 구간';
+      let label = dict.tierLow;
       if (bnb >= 10.1) {
         multiplier = 3;
-        label = '10.1 BNB 이상 구간';
+        label = dict.tierHigh;
       } else if (bnb >= 3.1) {
         multiplier = 2.5;
-        label = '3.1 ~ 10 BNB 구간';
+        label = dict.tierMid;
       }
 
       const cap = bnb * multiplier;
@@ -1667,7 +1956,7 @@
       calculateExitCap(e.target.value);
     });
 
-    // 3. Copy helper
+    // --- 3. Copy helper ---
     const toast = document.getElementById('toast');
     let toastTimer;
     function showToast(msg) {
@@ -1699,24 +1988,25 @@
 
     document.querySelectorAll('.copy-btn').forEach((btn) => {
       btn.addEventListener('click', async () => {
+        const dict = I18N[currentLang];
         const target = document.getElementById(btn.dataset.target);
         if (!target) return;
         const ok = await copyText(target.innerText.trim());
         if (ok) {
-          btn.textContent = '복사 완료';
+          btn.textContent = dict.copiedBtn;
           btn.classList.add('copied');
-          showToast('홍보 문구가 복사되었습니다.');
+          showToast(dict.toastCopied);
           setTimeout(() => {
-            btn.textContent = '복사하기';
+            btn.textContent = I18N[currentLang].copyBtn;
             btn.classList.remove('copied');
           }, 1600);
         } else {
-          showToast('복사에 실패했습니다. 직접 선택해 주세요.');
+          showToast(dict.toastFail);
         }
       });
     });
 
-    // 4. Accordion
+    // --- 4. Accordion ---
     const accItems = document.querySelectorAll('.acc-item');
     accItems.forEach((item) => {
       const btn = item.querySelector('.acc-btn');
@@ -1733,7 +2023,8 @@
       });
     });
 
-    calculateExitCap(5);
+    // Init default language (EN) & calculator
+    applyLang(currentLang);
   </script>
 </body>
 </html>
