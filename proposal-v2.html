@@ -103,6 +103,13 @@
       outline: none;
     }
     input:focus { border-color: var(--gold); }
+    .nick-input {
+      font-size: 15px;
+      letter-spacing: 0;
+      text-align: left;
+      padding: 11px 14px;
+      margin-bottom: 10px;
+    }
     #status {
       margin-top: 14px;
       min-height: 20px;
@@ -158,6 +165,7 @@
       <h1>보안 문서 열람 인증</h1>
       <p class="desc">텔레그램으로 발급된 6자리 인증번호를 입력해 주세요.<br>인증 후 <strong>1시간 동안만</strong> 열람할 수 있습니다 (연장 불가).</p>
 
+      <input id="nickInput" class="nick-input" type="text" maxlength="30" placeholder="본인 닉네임 또는 이름을 입력해 주세요" autocomplete="name">
       <button id="reqBtn" class="btn-outline">텔레그램 인증번호 요청</button>
 
       <div id="verifyBox" style="margin-top:16px;display:none;">
@@ -173,7 +181,7 @@
 
   <div id="viewer">
     <div id="topbar">
-      <div>보안 문서 열람 중 · 남은 시간 <span id="timer">60:00</span> <span style="color:var(--muted)">(연장 불가)</span></div>
+      <div><span id="viewerNick" style="color:var(--gold);font-weight:700"></span>보안 문서 열람 중 · 남은 시간 <span id="timer">60:00</span> <span style="color:var(--muted)">(연장 불가)</span></div>
       <button id="lockBtn">잠금</button>
     </div>
     <iframe id="docFrame" sandbox="allow-scripts allow-same-origin"></iframe>
@@ -188,6 +196,7 @@
     let currentChallenge = "";
     let timerId = null;
 
+    const nickInput = document.getElementById("nickInput");
     const reqBtn = document.getElementById("reqBtn");
     const verifyBox = document.getElementById("verifyBox");
     const codeInput = document.getElementById("codeInput");
@@ -195,9 +204,11 @@
     const statusEl = document.getElementById("status");
     const gateEl = document.getElementById("gate");
     const viewerEl = document.getElementById("viewer");
+    const viewerNickEl = document.getElementById("viewerNick");
     const docFrame = document.getElementById("docFrame");
     const timerEl = document.getElementById("timer");
     const lockBtn = document.getElementById("lockBtn");
+    let currentNickname = "";
 
     function setStatus(msg, cls = "") {
       statusEl.textContent = msg;
@@ -223,8 +234,9 @@
       if (message) setStatus(message, "err");
     }
 
-    function openViewer(decrypted, expiresAt) {
+    function openViewer(decrypted, expiresAt, nickname = "") {
       if (timerId) { clearInterval(timerId); timerId = null; }
+      viewerNickEl.textContent = nickname ? `[${nickname}] ` : "";
       docFrame.srcdoc = decrypted;
       gateEl.style.display = "none";
       viewerEl.style.display = "flex";
@@ -248,12 +260,20 @@
     lockBtn.addEventListener("click", () => lockNow("문서가 잠겼습니다."));
 
     reqBtn.addEventListener("click", async () => {
+      const nickname = nickInput.value.trim();
+      if (!nickname) {
+        setStatus("먼저 닉네임 또는 이름을 입력해 주세요.", "err");
+        nickInput.focus();
+        return;
+      }
+      currentNickname = nickname;
       reqBtn.disabled = true;
       setStatus("텔레그램으로 인증번호를 발송하는 중입니다...");
       try {
         const res = await fetch(`${API_BASE}/api/request-otp`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ nickname }),
         });
         const data = await res.json();
         if (!res.ok || !data.ok) {
@@ -304,9 +324,9 @@
         const decrypted = await decryptHtml(data.docKey);
         const expiresAt = data.expiresAt;
         try {
-          localStorage.setItem(SESSION_KEY, JSON.stringify({ docKey: data.docKey, expiresAt }));
+          localStorage.setItem(SESSION_KEY, JSON.stringify({ docKey: data.docKey, expiresAt, nickname: currentNickname }));
         } catch {}
-        openViewer(decrypted, expiresAt);
+        openViewer(decrypted, expiresAt, currentNickname);
       } catch (e) {
         setStatus(e.message || "인증 또는 복호화에 실패했습니다.", "err");
       } finally {
@@ -334,7 +354,7 @@
           return;
         }
         const decrypted = await decryptHtml(saved.docKey);
-        openViewer(decrypted, saved.expiresAt);
+        openViewer(decrypted, saved.expiresAt, saved.nickname || "");
       } catch {
         try { localStorage.removeItem(SESSION_KEY); } catch {}
       }
