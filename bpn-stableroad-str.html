@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BPN · StableRoad · STR 단계별 완벽 정리</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1a2642;
+      --border: #2a3a5c;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --purple: #a78bfa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 16px;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, #131c31, #0c4a6e);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+    .pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 1.55rem; color: #fff; margin-bottom: 6px; }
+    header p { color: #cbd5e1; font-size: 0.94rem; }
+
+    /* 상단 빠른 이동 네비게이션 */
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+      position: sticky;
+      top: 8px;
+      z-index: 10;
+      background: rgba(11, 17, 32, 0.9);
+      backdrop-filter: blur(8px);
+      padding: 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.82rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: 0.15s;
+    }
+    .nav a:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* 단계별 카드 */
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      scroll-margin-top: 72px;
+    }
+    .step-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #0b1120;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+    }
+    .step-title { font-size: 1.15rem; font-weight: 700; color: #fff; }
+    .step-sub { font-size: 0.82rem; color: var(--muted); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+    .mini {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .mini-label { font-size: 0.78rem; color: var(--muted); }
+    .mini-val { font-size: 1.1rem; font-weight: 700; color: #fff; margin-top: 2px; }
+
+    ul { padding-left: 18px; margin: 8px 0; }
+    li { margin-bottom: 6px; font-size: 0.93rem; }
+    .table-wrap { overflow-x: auto; margin-top: 10px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 520px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #0f172a; color: var(--accent); font-weight: 600; }
+
+    .formula {
+      background: #0b1120;
+      border-left: 4px solid var(--green);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 10px 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88rem;
+      color: #dcfce7;
+      overflow-x: auto;
+    }
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .flow-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+    .flow-arrow { color: var(--accent); font-weight: 700; }
+    .warn {
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fde68a;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      margin-top: 12px;
+    }
+    code {
+      background: #0b1120;
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: var(--purple);
+      font-size: 0.86rem;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding: 18px 0 6px;
+    }
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.3rem; }
+      .step { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="pill">STEP 1 → STEP 7 · 전체 13분 30초 정리</span>
+      <h1>BPN · StableRoad · STR 생태계 단계별 가이드</h1>
+      <p>영상 속 전체 내용을 구조 이해 → 가격 원리 → 거래/수수료 → 에어드롭 → 추천/배당 → 노드 등록 → 게임 생태계 순서로 정리한 문서입니다.</p>
+    </header>
+
+    <nav class="nav" aria-label="단계별 이동">
+      <a href="#s1">1단계 개요</a>
+      <a href="#s2">2단계 이중 풀</a>
+      <a href="#s3">3단계 매수·매도</a>
+      <a href="#s4">4단계 에어드롭</a>
+      <a href="#s5">5단계 추천·배당</a>
+      <a href="#s6">6단계 노드 등록</a>
+      <a href="#s7">7단계 게임</a>
+    </nav>
+
+    <!-- STEP 1 -->
+    <section class="step" id="s1">
+      <div class="step-head">
+        <div class="step-num">1</div>
+        <div>
+          <div class="step-title">프로젝트 개요 및 역할 분담</div>
+          <div class="step-sub">전통 결제 게이트웨이(PG)의 온체인 라우팅 버전</div>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="mini">
+          <div class="mini-label">BPN 인큐베이팅</div>
+          <div class="mini-val">2025.10.16 · $5,000만</div>
+          <div class="mini-label">YZILabs 출자 · BNB 체인 기반</div>
+        </div>
+        <div class="mini">
+          <div class="mini-label">정산 시간 단축</div>
+          <div class="mini-val">1~2시간</div>
+          <div class="mini-label">기존 해외송금(2~3영업일) 대비</div>
+        </div>
+        <div class="mini">
+          <div class="mini-label">수수료 절감</div>
+          <div class="mini-val">약 1/10 수준</div>
+          <div class="mini-label">온체인 스테이블코인 협업</div>
+        </div>
+      </div>
+      <div class="flow">
+        <div class="flow-box">주문 접수</div><span class="flow-arrow">→</span>
+        <div class="flow-box">컴플라이언스 심사</div><span class="flow-arrow">→</span>
+        <div class="flow-box">최적 경로 계산</div><span class="flow-arrow">→</span>
+        <div class="flow-box">온체인 환전</div><span class="flow-arrow">→</span>
+        <div class="flow-box">입금 통지·확인</div>
+      </div>
+      <ul>
+        <li><strong>StableRoad 역할:</strong> 위 5단계 말단 정산 라우팅(경로 조정) 전 과정을 담당.</li>
+        <li><strong>경계 원칙:</strong> 플랫폼은 직접 고객 모집·법정화폐 보유를 하지 않으며, 현지 규제 준수는 라이선스 보유 기관이 담당(플랫폼은 스케줄링만 수행).</li>
+        <li><strong>STR 5대 핵심 가치:</strong> ① 가맹점 정산 진입권 ② LP(유동성 공급) 수익 분배 ③ 생태계 앱 결제 ④ 사용자 에어드롭 인센티브 ⑤ 플랫폼 바이백·소각.</li>
+      </ul>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="step" id="s2">
+      <div class="step-head">
+        <div class="step-num">2</div>
+        <div>
+          <div class="step-title">토큰 발행량 및 내·외부 이중 풀(Double Pool)</div>
+          <div class="step-sub">자금 축적(공공 금고) + 유통량 감소(블랙홀 소각)의 이중 제약 구조</div>
+        </div>
+      </div>
+      <ul>
+        <li><strong>총 발행량:</strong> <strong>210억 개 고정 발행</strong> (외부 바닥 풀 5,000만 / 핵심 팀 5,000만 / 생태계·에너지 예비분 <strong>209억</strong>).</li>
+      </ul>
+      <div class="formula">내부 풀 STR 가격 = 공공 금고 자산 ÷ (210억 발행량 − 블랙홀 누적 소각량)</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>자금 / 토큰 유입 규칙</th>
+              <th>핵심 효과</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>공공 금고 (자금 축적)</strong></td>
+              <td>• 에어드롭 청약 자금의 <strong>50%</strong><br>• 2차 시장(외부) 매수량의 <strong>20%</strong><br>• 내부 풀 매도분의 <strong>5%</strong></td>
+              <td>금고 잔고를 지속적으로 쌓아 내부 가격 하단(지지선) 강화</td>
+            </tr>
+            <tr>
+              <td><strong>블랙홀 (토큰 소각)</strong></td>
+              <td>• 일일 디플레이션 분배량의 <strong>30%</strong><br>• 2차 시장(외부) 매도량의 <strong>20%</strong><br>• 내부 풀 매도분의 <strong>100%</strong><br>• 게임 생태계 매 판 소각</td>
+              <td>전체 유통량을 지속적으로 줄여 희소성 및 단가 상승 유도</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="step" id="s3">
+      <div class="step-head">
+        <div class="step-num">3</div>
+        <div>
+          <div class="step-title">STR 매수 · 매도 및 수수료 분배</div>
+          <div class="step-sub">획득 경로 4가지와 내부/외부 풀 거래 수수료 규칙</div>
+        </div>
+      </div>
+      <ul>
+        <li><strong>STR 획득 4가지 경로:</strong> ① 외부 풀 자율 매수 ② 가중치 기반 에어드롭 수령 ③ 홍보(추천) 보상 ④ 게임 보상.</li>
+        <li><strong>보유 STR 에어드롭 교환:</strong> 외부 풀 가격 기준 최대 <strong>2.5배</strong> 등가 자산 권익 부여 (50% 블랙홀 영구 소각 + 50% 내부 풀 청약 비율 분배).</li>
+      </ul>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>거래 구분</th>
+              <th>수수료 / 슬리피지</th>
+              <th>세부 분배 내역</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>외부 풀 매수 (USDT)</strong></td>
+              <td>슬리피지 <strong>25%</strong></td>
+              <td>공공 금고 20% / 홍보대사 2% / LP 배당 2% / 생태계 구축 1%</td>
+            </tr>
+            <tr>
+              <td><strong>내부 풀 에어드롭 청약</strong></td>
+              <td>청약금 100% 분배</td>
+              <td>공공 금고 50% / 글로벌 배당 15% / 영업 커미션 15% / 상학원·기술부·스튜디오 보조·생태계 각 5%</td>
+            </tr>
+            <tr>
+              <td><strong>내부 풀 매도 (USDT)</strong></td>
+              <td>수수료 <strong>10%</strong></td>
+              <td>생태계 구축 5% / 공공 금고 환류 5% · <strong>매도 STR 100% 소각</strong> (금고는 95%만 감소해 내부 단가 상승)</td>
+            </tr>
+            <tr>
+              <td><strong>외부 풀 매도 (USDT)</strong></td>
+              <td>수수료 <strong>5%</strong> (생태계)</td>
+              <td>매도 STR: 바닥 풀 50% / 블랙홀 20% / 에너지 풀 20% / 홍보대사 2% / LP 2% / 생태계 6%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="step" id="s4">
+      <div class="step-head">
+        <div class="step-num">4</div>
+        <div>
+          <div class="step-title">에어드롭 가중치 및 일일 디플레이션 분배</div>
+          <div class="step-sub">최소 100U 참여 · 등가 자산 2.5배 도달 시 종료(출국)</div>
+        </div>
+      </div>
+      <div class="formula">개인 가중치 = 청약 금액 × 물량 분열 배수(1.0~1.5배) × 시간 가산(상장일 기준 일 +0.8%, 100일차 1.8배)</div>
+      <div class="formula">일일 개인 에어드롭 = (개인 가중치 ÷ 전체 가중치 총합) × 당일 글로벌 에어드롭 총량 × 70%</div>
+      <ul>
+        <li><strong>계산 예시:</strong> 상장 100일차에 1만U 청약 → <code>10,000 × 1.5 × 1.8 = 27,000</code> (이 수치는 즉시 지급액이 아닌 일일 분배 비중 계산용).</li>
+        <li><strong>일일 디플레이션 분배 (209억 에너지 풀 → 분기별 2억 개 주입, 일 잔량의 0.5%~5%):</strong>
+          블랙홀 소각 <strong>30%</strong> / 파트너 배당 <strong>5%</strong> / 재단 <strong>5%</strong> / 글로벌 에어드롭 <strong>60%</strong>.</li>
+        <li><strong>글로벌 에어드롭(60%) 재분배:</strong> 개인 가중치 <strong>70%</strong> / 글로벌 배당 <strong>15%</strong> / 관리 커미션 <strong>15%</strong>.</li>
+      </ul>
+    </section>
+
+    <!-- STEP 5 -->
+    <section class="step" id="s5">
+      <div class="step-head">
+        <div class="step-num">5</div>
+        <div>
+          <div class="step-title">직접 추천 관리상 · 글로벌 배당 · 자산고</div>
+          <div class="step-sub">A1~A7 등급 배당 및 출금 한도 관리 규칙</div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>항목</th>
+              <th>핵심 규칙</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>직접 추천 관리상 (총 15%)</strong></td>
+              <td>에어드롭 <strong>300U 이상</strong> 인증 시 유효 직추 인정. 1명 직추당 2단계 관리(최대 16단계): 1단계 3%, 2단계 2%, 3~8단계 각 1%, 9~16단계 각 0.5%. *(에어드롭 수령량·가중치 청약금·STR 가중치 교환량의 각 15%에서 산정)*</td>
+            </tr>
+            <tr>
+              <td><strong>글로벌 배당 (A1~A7)</strong></td>
+              <td>글로벌 에어드롭·가중치 청약금·STR 가중치 교환량 세 곳의 각 15%를 모아 배당.<br>예) 본인 2,000U + 커뮤니티 총량 10만U 달성 시 <strong>A4 등급</strong>(A1~A4 배당 수령 + <strong>홍보대사 자동 승격</strong>, 외부 풀 거래량 2% 추가 배당).</td>
+            </tr>
+            <tr>
+              <td><strong>자산고 (Asset Vault)</strong></td>
+              <td>1달러로 10달러 한도 구매 가능(수량 제한 없음). <strong>자산고 한도를 초과하는 자산은 출금 불가</strong>하므로 수시 잔고 확인 필요.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- STEP 6 -->
+    <section class="step" id="s6">
+      <div class="step-head">
+        <div class="step-num">6</div>
+        <div>
+          <div class="step-title">노드 등록 절차 및 상장 전 혜택</div>
+          <div class="step-sub">직접 추천 시 10% 수수료 공유 · 최대 3.5배 등가 자산 가중치 전환</div>
+        </div>
+      </div>
+      <div class="flow">
+        <div class="flow-box">1) 등록 컨트랙트로 <code>0.003 BNB</code> 전송</div><span class="flow-arrow">→</span>
+        <div class="flow-box">2) <code>0.001 BNB</code> 반환 수신 (추천 바인딩 완료)</div><span class="flow-arrow">→</span>
+        <div class="flow-box">3) 재무 컨트랙트로 노드 배포 비용 전송</div>
+      </div>
+      <div class="grid">
+        <div class="mini">
+          <div class="mini-label">맹아 노드</div>
+          <div class="mini-val">1 BNB</div>
+          <div class="mini-label">전 세계 1,200개 한정</div>
+        </div>
+        <div class="mini">
+          <div class="mini-label">합의 노드</div>
+          <div class="mini-val">3 BNB</div>
+          <div class="mini-label">전 세계 200개 한정</div>
+        </div>
+      </div>
+      <ul>
+        <li><strong>가중치 전환:</strong> 상장 시 비용이 가중치로 전환되어 <strong>최대 3.5배</strong> 등가 자산 수령 (신청일~상장일 매일 가중치 +1% 가산).</li>
+        <li><strong>팀/커뮤니티 승격:</strong> 합의 노드 보유자가 팀 노드 10개 달성 → <strong>홍보대사 승격</strong>(외부 풀 거래량 2% 배당). 커뮤니티 노드 30/100/200개 달성 → 각각 <strong>A3 / A4 / A5</strong> 주주 권익 부여(100개 시 자산 청약금 지원 추가 신청 가능).</li>
+        <li><strong>심사 보조금:</strong> 5개 달성 10%, 20/50/100개 달성 시 각 5% 추가(동급 수익의 15%).</li>
+      </ul>
+    </section>
+
+    <!-- STEP 7 -->
+    <section class="step" id="s7">
+      <div class="step-head">
+        <div class="step-num">7</div>
+        <div>
+          <div class="step-title">게임 생태계 (2개 구역)</div>
+          <div class="step-sub">STR 보유 시 로비 입장 · 매 판 블랙홀 소각 연동</div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>구역</th>
+              <th>방식 및 보상</th>
+              <th>판당 서비스 수수료 분배</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>리스크 보장 구역</strong></td>
+              <td>BSC 해시 끝자리 맞추기 등. 일 2회 무손실 기회(회당 0.2% 보상, 한도 없음). 구간별 보장금 납부 (예: 3,000 STR 8수 계획 월 240 STR / 6,000 STR 월 480 STR, 1수 2~8수 1,774).</td>
+              <td><strong>20%:</strong> 블랙홀 소각 5% / 관리비 5% / 생태계 구축 10%</td>
+            </tr>
+            <tr>
+              <td><strong>자유 플레이 구역</strong></td>
+              <td>승리 시 <strong>1.9배</strong> 보상 지급</td>
+              <td><strong>10%:</strong> 관리상 5% / 블랙홀 소각 3% / 기술 유지 2%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>명예 주주 관리비 배당:</strong> A1(1%), A2(2%), A3(3%), A4(3.5%), A5(4%), A6(4.5%), A7(5%).</li>
+      </ul>
+      <div class="warn">
+        <strong>영상 내 유의사항:</strong> 게임 생태계는 게임화 미션 보상 메커니즘이며, 제시된 비율은 규칙 산정 예시일 뿐 원금 보장이나 고정 수익을 약속하지 않습니다.
+      </div>
+    </section>
+
+    <footer>
+      원본 영상: WhatsApp Video 2027-01-01 at 9.07.46 PM.mp4 (13:30) 기반 단계별 정리
+    </footer>
+  </div>
+</body>
+</html>
